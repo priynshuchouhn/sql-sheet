@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SQL Practice Sheet</title>
+<!-- seo:start (search engines, link previews and AI assistants; nothing here is shown on the page) -->
+<meta name="description" content="Free SQL practice sheet: 250 questions under 53 patterns, 150 from LeetCode and 100 on a MySQL practice database, with LeetCode sync and spaced revision.">
+<meta name="author" content="Priyanshu Chouhan">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://priynshuchouhn.github.io/sql-sheet/">
+<meta name="theme-color" content="#1c4fd1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SQL kit by Priyanshu Chouhan">
+<meta property="og:title" content="SQL Practice Sheet">
+<meta property="og:description" content="Free SQL practice sheet: 250 questions under 53 patterns, 150 from LeetCode and 100 on a MySQL practice database, with LeetCode sync and spaced revision.">
+<meta property="og:url" content="https://priynshuchouhn.github.io/sql-sheet/">
+<meta property="og:image" content="https://priynshuchouhn.github.io/sql-sheet/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SQL Practice Sheet: 250 questions, 53 patterns, LeetCode sync">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SQL Practice Sheet">
+<meta name="twitter:description" content="Free SQL practice sheet: 250 questions under 53 patterns, 150 from LeetCode and 100 on a MySQL practice database, with LeetCode sync and spaced revision.">
+<meta name="twitter:image" content="https://priynshuchouhn.github.io/sql-sheet/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["WebPage","LearningResource"],"@id":"https://priynshuchouhn.github.io/sql-sheet/#page","url":"https://priynshuchouhn.github.io/sql-sheet/","name":"SQL Practice Sheet","description":"Free SQL practice sheet: 250 questions under 53 patterns, 150 from LeetCode and 100 on a MySQL practice database, with LeetCode sync and spaced revision.","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Practice sheet","educationalLevel":"Beginner to advanced","audience":{"@type":"EducationalAudience","educationalRole":"student"},"about":["SQL","MySQL","Databases","Coding interview preparation"],"teaches":["Select, Filter & Sort","Expressions, Text & Dates","Aggregation & Grouping","Joins","Subqueries & Set Operations","CTEs & Recursion","Window Functions","Business Problems","Change Data & Design Tables"],"author":{"@type":"Person","name":"Priyanshu Chouhan","url":"https://priynshuchouhn.github.io/"},"publisher":{"@type":"Person","name":"Priyanshu Chouhan","url":"https://priynshuchouhn.github.io/"},"dateModified":"2026-12-25","image":"https://priynshuchouhn.github.io/sql-sheet/og.png","mainEntity":{"@id":"https://priynshuchouhn.github.io/sql-sheet/#list"},"relatedLink":["https://priynshuchouhn.github.io/sql-quick-revision/","https://priynshuchouhn.github.io/dsa-sheet/","https://priynshuchouhn.github.io/dsa-quick-revision/"],"isPartOf":{"@type":"WebSite","@id":"https://priynshuchouhn.github.io/#site","url":"https://priynshuchouhn.github.io/","name":"Priyanshu Chouhan"}},{"@type":"ItemList","@id":"https://priynshuchouhn.github.io/sql-sheet/#list","name":"Sections and their patterns","numberOfItems":9,"itemListElement":[{"@type":"ListItem","position":1,"name":"Select, Filter & Sort","url":"https://priynshuchouhn.github.io/sql-sheet/","description":"SELECT and WHERE, Lists and ranges: IN, BETWEEN, AND, OR and brackets, NULL checks, DISTINCT, ORDER BY, LIMIT and pages"},{"@type":"ListItem","position":2,"name":"Expressions, Text & Dates","url":"https://priynshuchouhn.github.io/sql-sheet/","description":"Arithmetic and CASE, LIKE and wildcards, Regular expressions, String functions, Date functions and ranges"},{"@type":"ListItem","position":3,"name":"Aggregation & Grouping","url":"https://priynshuchouhn.github.io/sql-sheet/","description":"Totals for a whole table, GROUP BY, HAVING, Find duplicates, Conditional aggregation, Rates and percentages, Pivot rows into columns, Totals from line items"},{"@type":"ListItem","position":4,"name":"Joins","url":"https://priynshuchouhn.github.io/sql-sheet/","description":"INNER JOIN, LEFT JOIN: keep the unmatched, Anti-join: rows with no match, Self join, Conditions in ON, not WHERE, CROSS JOIN for a full grid, Aggregate before joining"},{"@type":"ListItem","position":5,"name":"Subqueries & Set Operations","url":"https://priynshuchouhn.github.io/sql-sheet/","description":"Compare with an average, Second or Nth highest, Best row per group, EXISTS and NOT EXISTS, ANY and ALL, Matched several, or all, UNION: stack two results"},{"@type":"ListItem","position":6,"name":"CTEs & Recursion","url":"https://priynshuchouhn.github.io/sql-sheet/","description":"Break it into steps with WITH, Recursive CTE"},{"@type":"ListItem","position":7,"name":"Window Functions","url":"https://priynshuchouhn.github.io/sql-sheet/","description":"Rank rows, Top N per group, Latest or first row per group, Group value beside each row, Running totals and moving averages, Previous and next row: LAG, LEAD, Gaps and islands: streaks, Median"},{"@type":"ListItem","position":8,"name":"Business Problems","url":"https://priynshuchouhn.github.io/sql-sheet/","description":"Payments that do not add up, Sold and returned, Retention and churn, User behaviour"},{"@type":"ListItem","position":9,"name":"Change Data & Design Tables","url":"https://priynshuchouhn.github.io/sql-sheet/","description":"INSERT and upsert, UPDATE, DELETE, Transactions and rollback, Keys and constraints, Views"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://priynshuchouhn.github.io/"},{"@type":"ListItem","position":2,"name":"SQL Practice Sheet","item":"https://priynshuchouhn.github.io/sql-sheet/"}]}]}</script>
+<!-- seo:end -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;650;750&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  @property --p { syntax: "<number>"; inherits: true; initial-value: 0; }
+  :root {
+    color-scheme: light;
+    --paper: #ffffff; --wash: #eef3fb; --line: #d3dcea; --ink: #14203a; --soft: #52607a;
+    --blue: #1c4fd1; --on-blue: #ffffff; --marker: #ffe14d;
+    --easy: #17704a; --medium: #8a5300; --hard: #b3263a;
+    --L: 45%; --on-c: #ffffff;
+    --shadow: 0 1px 2px rgba(20,32,58,.07), 0 6px 16px rgba(20,32,58,.07);
+    --sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
+    --mono: "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+  :root[data-theme=dark] {
+    color-scheme: dark;
+    --paper: #10182a; --wash: #0b1220; --line: #2e3c59; --ink: #e8edf7; --soft: #a5b2cb;
+    --blue: #8fb2ff; --on-blue: #10182a; --marker: #f5d53c;
+    --easy: #6fd3a3; --medium: #f0bd6a; --hard: #ff95a2;
+    --L: 66%; --on-c: #10182a;
+    --shadow: 0 1px 2px rgba(0,0,0,.35), 0 8px 20px rgba(0,0,0,.3);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100dvh; background: radial-gradient(circle, var(--line) 1.1px, transparent 1.3px) 0 0 / 22px 22px, var(--wash);
+         color: var(--ink); font: 400 14.5px/1.5 var(--sans); }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+  [hidden] { display: none !important; }
+
+  /* ---------- top bar ---------- */
+  .top { position: sticky; top: 0; z-index: 5; background: var(--paper); border-bottom: 1px solid var(--line); }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; max-width: 1040px; margin: 0 auto; padding: 12px 20px; }
+  .brand h1 { margin: 0; font-size: 19px; font-weight: 750; letter-spacing: -.01em; }
+  .brand h1 mark { background: var(--marker); color: #14203a; padding: 0 .2em; border-radius: 3px; }
+  .brand p { margin: 1px 0 0; color: var(--soft); font-size: 12.5px; }
+  .search { position: relative; flex: 1 1 200px; }
+  .search input { width: 100%; padding: 9px 34px 9px 14px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--wash);
+         transition: border-color .15s, box-shadow .15s; }
+  .search input:focus { outline: 0; border-color: var(--blue); box-shadow: 0 0 0 4px color-mix(in srgb, var(--blue) 18%, transparent); }
+  .search kbd { position: absolute; right: 12px; top: 50%; translate: 0 -50%; font: 500 11px var(--mono); color: var(--soft);
+         border: 1px solid var(--line); border-radius: 5px; padding: 0 5px; pointer-events: none; }
+  .search input:focus + kbd, .search input:not(:placeholder-shown) + kbd { display: none; }
+  .btn { padding: 8px 14px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--paper); cursor: pointer; font-weight: 500;
+         white-space: nowrap; transition: transform .12s, border-color .15s, background .15s; }
+  .btn:hover { border-color: var(--blue); transform: translateY(-1px); }
+  .btn:active { transform: scale(.96); }
+  .btn:disabled { opacity: .55; cursor: progress; transform: none; }
+  .btn.primary, .btn.on { background: var(--blue); border-color: var(--blue); color: var(--on-blue); font-weight: 650; }
+  .btn.icon { width: 38px; padding: 8px 0; text-align: center; }
+  .filters { display: flex; align-items: center; gap: 6px; max-width: 1040px; margin: 0 auto; padding: 0 20px 10px; overflow-x: auto; scrollbar-width: none; }
+  .filters::-webkit-scrollbar { display: none; }
+  .filters span { flex: none; font: 500 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--soft); margin: 0 2px 0 8px; }
+  .filters span:first-child { margin-left: 0; }
+  .chip { flex: none; padding: 5px 12px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--paper); cursor: pointer;
+          font-size: 13px; font-weight: 500; }
+  .chip.on { background: var(--ink); border-color: var(--ink); color: var(--paper); font-weight: 650; }
+
+  /* ---------- overview ---------- */
+  main { max-width: 1040px; margin: 0 auto; padding: 20px 20px 90px; }
+  .hero { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 26px; padding: 20px 22px; border-radius: 20px;
+          background: var(--paper); border: 1.5px solid var(--line); box-shadow: var(--shadow); }
+  .ring { flex: none; width: 112px; height: 112px; border-radius: 50%; display: grid; place-items: center;
+          background: conic-gradient(var(--blue) calc(var(--p, 0) * 1%), var(--line) 0); transition: --p .5s; }
+  .ring div { width: 88px; height: 88px; border-radius: 50%; background: var(--paper); display: grid; place-content: center; text-align: center; }
+  .ring b { font: 750 24px/1 var(--sans); } .ring small { font: 500 11px var(--mono); color: var(--soft); margin-top: 3px; }
+  .levels { flex: 1 1 260px; display: grid; gap: 10px; }
+  .lvl { font-size: 13px; font-weight: 650; color: var(--k); }
+  .lvl b { float: right; font: 700 12px var(--mono); color: var(--ink); }
+  .lvl i { display: block; clear: both; height: 7px; margin-top: 4px; border-radius: 7px; background: var(--line); overflow: hidden; }
+  .lvl i::after { content: ""; display: block; height: 100%; width: var(--w, 0%); border-radius: 7px; background: var(--k); transition: width .5s cubic-bezier(.2,.8,.3,1); }
+  .hero .acts { display: flex; flex-direction: column; gap: 8px; }
+  .hero .acts small { color: var(--soft); font-size: 12px; text-align: center; }
+  .link { padding: 0; border: 0; background: none; color: var(--blue); font-weight: 650; cursor: pointer; text-decoration: underline; text-underline-offset: .2em; }
+  .btn.sm { padding: 4px 11px; font-size: 12.5px; }
+  .btn.good { border-color: var(--easy); color: var(--easy); font-weight: 650; }
+
+  /* ---------- daily goal, streak, heatmap ---------- */
+  .card { margin-top: 12px; padding: 16px 22px; border-radius: 18px; background: var(--paper); border: 1.5px solid var(--line); }
+  .card h2 { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 15.5px; font-weight: 750; }
+  .card > p { margin: 6px 0 0; color: var(--soft); font-size: 13.5px; }
+  .count { font: 700 11.5px var(--mono); padding: 1px 9px; border-radius: 999px; background: var(--wash); color: var(--soft); }
+  .count.hot { background: var(--hard); color: var(--paper); }
+  .stats { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
+  .today { flex: 1 1 220px; }
+  .goal { font-size: 13px; color: var(--soft); }
+  .goal select { margin-left: 6px; padding: 5px 8px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--wash); font-weight: 650; }
+  .stat { text-align: center; line-height: 1.15; }
+  .stat b { display: block; font: 750 20px var(--sans); }
+  .stat small { color: var(--soft); font-size: 11.5px; }
+  .stat.fire b::before { content: "🔥 "; font-size: 15px; }
+  .heat-wrap { margin-top: 16px; overflow-x: auto; scrollbar-width: thin; padding: 2px 2px 4px; }
+  .months { display: grid; grid-template-columns: repeat(53, 11px); gap: 3px; width: max-content; height: 15px; font: 500 10px var(--mono); color: var(--soft); }
+  .months span { white-space: nowrap; }
+  .heat { display: grid; grid-template-rows: repeat(7, 11px); grid-auto-flow: column; grid-auto-columns: 11px; gap: 3px; width: max-content; }
+  .heat i, .legend i { border-radius: 3px; background: var(--line); }
+  .heat .l1, .legend .l1 { background: color-mix(in srgb, var(--easy) 30%, var(--line)); }
+  .heat .l2, .legend .l2 { background: color-mix(in srgb, var(--easy) 55%, var(--line)); }
+  .heat .l3, .legend .l3 { background: color-mix(in srgb, var(--easy) 80%, var(--line)); }
+  .heat .l4, .legend .l4 { background: var(--easy); }
+  .heat .now { outline: 1.5px solid var(--ink); outline-offset: 1px; }
+  .legend { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 8px; color: var(--soft); font-size: 11.5px; }
+  .legend i { width: 11px; height: 11px; }
+
+  /* ---------- due today, guess the pattern ---------- */
+  .deck { --c: var(--blue); margin-top: 12px; border: 1.5px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--paper); }
+  .deck .row:first-child { border-top: 0; }
+  .deck:empty { display: none; }
+  .more { margin-top: 10px; }
+  .g-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 18px 2px 0; }
+  .g-head div { flex: 1 1 260px; } .g-head h2 { margin: 0; font-size: 17px; font-weight: 750; } .g-head p { margin: 2px 0 0; color: var(--soft); font-size: 13.5px; }
+  #g-list .row { flex-wrap: wrap; }
+  .reveal { flex: 1 1 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 2px 0 2px 30px; font-size: 13.5px; color: var(--soft); }
+  .reveal b { color: var(--ink); font-weight: 750; }
+  .reveal .way { flex: 1 1 100%; }
+  body.guess #list, body.guess .tip, body.guess #empty, body.guess #pick { display: none !important; }
+  .lk { font-size: 12px; font-weight: 650; color: var(--blue); text-decoration: none; white-space: nowrap; }
+  .lk:hover { text-decoration: underline; text-underline-offset: .2em; }
+  .lks { display: inline-flex; gap: 12px; margin-left: 6px; }
+  .toast { position: fixed; left: 50%; bottom: 22px; translate: -50% 0; z-index: 20; width: max-content; max-width: min(540px, calc(100vw - 24px)); margin: 0; padding: 12px 16px;
+           border-radius: 14px; background: var(--ink); color: var(--paper); font-size: 13.5px; box-shadow: 0 12px 40px rgba(0,0,0,.3); }
+  .toast.bad { background: var(--hard); }
+  .tip { margin: 16px 2px 12px; color: var(--soft); font-size: 13.5px; }
+  #empty { margin: 30px 2px; color: var(--soft); font-size: 15px; }
+
+  /* ---------- sections ---------- */
+  .sec { --c: hsl(var(--h) 62% var(--L)); margin-top: 10px; border-radius: 16px; background: var(--paper); border: 1.5px solid var(--line); overflow: hidden; }
+  .sec > summary { display: flex; align-items: center; gap: 12px; padding: 14px 18px; cursor: pointer; list-style: none; }
+  .sec > summary::-webkit-details-marker { display: none; }
+  .sec > summary:hover { background: color-mix(in srgb, var(--c) 6%, transparent); }
+  .sec .no { flex: none; width: 30px; height: 26px; display: grid; place-items: center; border-radius: 8px; font: 700 12px var(--mono);
+             background: var(--c); color: var(--on-c); }
+  .sec h2 { margin: 0; font-size: 16.5px; font-weight: 750; }
+  .sec .prog { margin-left: auto; display: flex; align-items: center; gap: 10px; font: 700 12px var(--mono); color: var(--soft); }
+  .sec .prog i { width: 110px; height: 6px; border-radius: 6px; background: var(--line); overflow: hidden; }
+  .sec .prog i::after { content: ""; display: block; height: 100%; width: var(--w, 0%); background: var(--c); border-radius: 6px; transition: width .5s cubic-bezier(.2,.8,.3,1); }
+  .sec.full .prog { color: var(--easy); }
+  .sec > summary::after { content: "+"; font: 700 15px var(--mono); color: var(--c); width: 12px; text-align: center; }
+  .sec[open] > summary::after { content: "–"; }
+  .pat { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; padding: 9px 18px; border-top: 1px solid var(--line);
+         background: color-mix(in srgb, var(--c) 7%, var(--paper)); font-weight: 650; }
+  .pat small { font: 500 11px var(--mono); color: var(--soft); }
+  .pat .n { margin-left: auto; font: 700 11.5px var(--mono); color: var(--soft); }
+  .pat.full .n { color: var(--easy); }
+  .row { display: flex; align-items: center; gap: 12px; padding: 9px 18px; border-top: 1px solid var(--line); transition: background .2s; }
+  .row:hover { background: color-mix(in srgb, var(--c) 4%, transparent); }
+  .row input { flex: none; width: 18px; height: 18px; margin: 0; cursor: pointer; accent-color: var(--easy); }
+  .row .num { flex: none; width: 48px; color: var(--soft); font: 500 12px var(--mono); }
+  .row a { flex: 1; min-width: 0; color: inherit; text-decoration: none; }
+  .row a:hover { color: var(--blue); text-decoration: underline; text-underline-offset: .2em; }
+  .row.solved { background: color-mix(in srgb, var(--easy) 7%, transparent); }
+  .row.solved a { color: var(--soft); text-decoration: line-through; }
+  .row.flash { box-shadow: inset 0 0 0 3px var(--marker); }
+  .d, .tag { flex: none; font-size: 11px; font-weight: 650; border-radius: 999px; padding: 1px 8px; }
+  .d.E { color: var(--easy); background: color-mix(in srgb, var(--easy) 14%, var(--paper)); }
+  .d.M { color: var(--medium); background: color-mix(in srgb, var(--medium) 16%, var(--paper)); }
+  .d.H { color: var(--hard); background: color-mix(in srgb, var(--hard) 14%, var(--paper)); }
+  .tag { color: var(--soft); background: var(--wash); }
+  .tag.lc { color: var(--blue); background: color-mix(in srgb, var(--blue) 12%, var(--paper)); }
+  .tag.due { color: var(--paper); background: var(--hard); }
+  .row:not(.synced) .tag.lc, .row:not(.due) .tag.due { display: none; }
+  .star { flex: none; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer;
+          font-size: 16px; line-height: 1; color: var(--line); }
+  .star:hover { background: var(--wash); color: var(--medium); }
+  .row.starred .star { color: #e2a400; }
+  mark { background: var(--marker); color: #14203a; border-radius: 3px; padding: 0 1px; }
+  .row a.lk { flex: none; min-width: 0; color: var(--blue); } .row.solved a.lk { text-decoration: none; color: var(--blue); }
+  @media (max-width: 760px) { #list .row a.lk, #g-list .row a.lk { order: 9; flex: 0 0 100%; padding-left: 82px; } .reveal a.lk { flex: none !important; padding-left: 0 !important; } #g-list .row .reveal { order: 10; } }
+  @media (min-width: 761px) { .filters { flex-wrap: wrap; row-gap: 6px; } .filters .br { flex: 0 0 100%; height: 0; } .filters .br + span { margin-left: 0; } }
+  .kit { margin: 26px 0 0; text-align: center; color: var(--soft); font-size: 13px; }
+  .kit a { color: var(--blue); font-weight: 650; }
+
+  /* ---------- sync dialog ---------- */
+  dialog { border: 0; padding: 0; border-radius: 22px; background: var(--paper); color: var(--ink);
+           width: min(560px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); box-shadow: 0 30px 80px rgba(0,0,0,.35); }
+  dialog::backdrop { background: rgba(10,16,30,.55); backdrop-filter: blur(4px); }
+  dialog[open] { animation: rise .3s cubic-bezier(.2,.8,.3,1); }
+  @keyframes rise { from { opacity: 0; transform: translateY(18px) scale(.97); } }
+  .dl-head { display: flex; align-items: center; gap: 10px; padding: 18px 20px 0; }
+  .dl-head h2 { margin: 0; flex: 1; font-size: 19px; font-weight: 750; }
+  .x { width: 34px; height: 34px; border: 0; border-radius: 50%; background: var(--wash); cursor: pointer; font-size: 16px; }
+  .dl-body { padding: 14px 20px 20px; }
+  .step { margin-top: 14px; padding: 16px; border-radius: 16px; border: 1.5px solid var(--line); }
+  .step h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 4px; font-size: 15.5px; font-weight: 750; }
+  .step h3 span { font: 700 10.5px var(--mono); letter-spacing: .05em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px;
+          background: var(--wash); color: var(--soft); }
+  .step p { margin: 0 0 10px; color: var(--soft); font-size: 13.5px; }
+  .step ol { margin: 0 0 12px; padding-left: 20px; font-size: 13.5px; }
+  .step li { margin: 4px 0; }
+  .step a { color: var(--blue); font-weight: 650; }
+  .field { display: flex; gap: 8px; }
+  .field input { flex: 1; min-width: 0; padding: 9px 14px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--wash); font-size: 16px; }
+  .field input:focus { outline: 0; border-color: var(--blue); }
+  .drop { display: block; width: 100%; min-height: 76px; padding: 12px 14px; border: 2px dashed var(--line); border-radius: 12px; background: var(--wash);
+          resize: none; font: 500 13px var(--mono); }
+  .drop:focus { outline: 0; border-color: var(--blue); }
+  .drop.over { border-color: var(--blue); background: color-mix(in srgb, var(--blue) 10%, var(--wash)); }
+  .or { display: flex; align-items: center; gap: 10px; margin-top: 8px; font-size: 13px; color: var(--soft); }
+  .msg { margin: 10px 0 0; padding: 10px 12px; border-radius: 12px; font-size: 13.5px; background: var(--wash); }
+  .msg.ok { background: color-mix(in srgb, var(--easy) 12%, var(--paper)); }
+  .msg.bad { background: color-mix(in srgb, var(--hard) 11%, var(--paper)); }
+  .msg b { font-weight: 750; }
+  .fine { margin: 14px 0 0; color: var(--soft); font-size: 12.5px; }
+  .bit { position: fixed; width: 8px; height: 8px; border-radius: 2px; pointer-events: none; z-index: 99; }
+
+  @media (max-width: 720px) {
+    .bar { padding: 10px 12px; gap: 8px 10px; }
+    .brand h1 { font-size: 15px; } .brand p, .search kbd, #sync-top { display: none; }
+    .search { flex: 1 1 90px; } .search input { font-size: 16px; padding: 8px 12px; }
+    .filters { padding: 0 12px 8px; } .chip { min-height: 34px; }
+    main { padding: 14px 12px 60px; }
+    .hero { padding: 16px; gap: 14px 18px; border-radius: 16px; }
+    .ring { width: 92px; height: 92px; } .ring div { width: 72px; height: 72px; } .ring b { font-size: 20px; }
+    .levels { flex: 1 1 150px; }
+    .hero .acts { flex: 1 1 100%; flex-direction: row; flex-wrap: wrap; } .hero .acts .btn { flex: 1; min-height: 42px; } .hero .acts small { flex: 1 1 100%; }
+    .sec > summary { padding: 12px; gap: 10px; } .sec h2 { font-size: 15px; }
+    .sec .prog i { width: 44px; }
+    .pat { padding: 8px 12px; } .pat small { order: 3; flex: 1 1 100%; }
+    .row { flex-wrap: wrap; gap: 6px 10px; padding: 10px 12px; }
+    .row input { width: 20px; height: 20px; } .row .num { width: 44px; }
+    .row a { flex: 1 1 0; min-width: 45%; }
+    .star { width: 32px; height: 32px; }
+    .field { flex-wrap: wrap; } .field .btn { flex: 1; min-height: 42px; }
+    .card { padding: 14px; border-radius: 16px; } .stats { gap: 12px 18px; } .today { flex: 1 1 100%; }
+    .lks { margin-left: 0; } .pat .lks { order: 4; flex: 1 1 100%; }
+    .btn.sm { min-height: 34px; } .reveal { padding-left: 0; }
+    .toast { bottom: 14px; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+<script>
+  // Analytics with consent. Visitors in Europe are asked first; elsewhere it is on by default and can be switched off
+  // from the "Analytics choices" link. Never runs on localhost or a file opened from disk.
+  (() => {
+    const GA_ID = "GTM-TQP64W46";   // Google tag ID from the Analytics install snippet (a "G-…" measurement ID also works)
+    const CLARITY_ID = "zxp51d0idk";  // Microsoft Clarity project ID
+    const KEY = "dsa-analytics";      // "yes" or "no"; one answer covers every page on this site
+    const live = location.protocol === "https:" && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+    let tz = ""; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch {}
+    // EU, EEA, UK and Switzerland by clock setting, including the EU's overseas regions. An unknown timezone is asked too.
+    const mustAsk = !tz || /^(Europe\/|Atlantic\/(Reykjavik|Canary|Madeira|Azores|Faroe)|Asia\/(Nicosia|Famagusta)|Arctic\/|Indian\/(Reunion|Mayotte)|America\/(Cayenne|Guadeloupe|Martinique|Marigot|St_Barthelemy))/.test(tz);
+    const saved = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
+    const allowed = () => saved() === "yes" || (saved() !== "no" && !mustAsk);
+    const load = src => { const s = document.createElement("script"); s.async = true; s.src = src; document.head.append(s); };
+    let running = false;
+    function start() {
+      if (running || !live) return; running = true;
+      if (GA_ID) { window.dataLayer = window.dataLayer || []; window.gtag = function () { window.dataLayer.push(arguments); };
+        window.gtag("consent", "default", { analytics_storage: "granted", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
+        window.gtag("js", new Date());
+        if (GA_ID.startsWith("GTM-")) load("https://www.googletagmanager.com/gtm.js?id=" + GA_ID);          // as in Google's own snippet for this tag
+        else { window.gtag("config", GA_ID); load("https://www.googletagmanager.com/gtag/js?id=" + GA_ID); } }
+      if (CLARITY_ID) { window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+        load("https://www.clarity.ms/tag/" + CLARITY_ID); window.clarity("consent"); }
+    }
+    function stop() {                                  // scripts already on the page cannot be unloaded, so tell them to stop; nothing loads from the next visit
+      if (!running) return;
+      if (window.gtag) window.gtag("consent", "update", { analytics_storage: "denied" });
+      if (window.clarity) window.clarity("consent", false);
+    }
+    if (allowed()) start();
+
+    // ---- banner ----
+    let bar = null;
+    function choose(yes) { try { localStorage.setItem(KEY, yes ? "yes" : "no"); } catch {} yes ? start() : stop(); if (bar) bar.hidden = true; }
+    function ask() {
+      if (!bar) {
+        const css = document.createElement("style");
+        css.textContent = `.an-bar { position: fixed; left: 50%; translate: -50% 0; z-index: 30; display: flex; align-items: center; gap: 12px 16px; width: min(720px, calc(100vw - 24px));
+            padding: 14px 16px; border-radius: 16px; background: var(--paper, #fff); color: var(--ink, #14203a); border: 1.5px solid var(--line, #d3dcea);
+            box-shadow: 0 12px 40px rgba(0,0,0,.22); font: 400 13.5px/1.5 var(--sans, system-ui, sans-serif); }
+          .an-bar[hidden] { display: none; } .an-bar div { flex: 1; min-width: 0; } .an-bar b { display: block; font-size: 14.5px; font-weight: 750; }
+          .an-bar span { color: var(--soft, #52607a); } .an-bar i { font-style: normal; font-size: 12px; white-space: nowrap; } .an-bar p { display: flex; gap: 8px; margin: 0; flex: none; }
+          .an-bar button { padding: 8px 16px; border-radius: 999px; border: 1.5px solid var(--line, #d3dcea); background: var(--paper, #fff); color: inherit; font: inherit; font-weight: 650; cursor: pointer; }
+          .an-bar button:hover { border-color: var(--blue, #1c4fd1); }
+          @media (max-width: 600px) { .an-bar { flex-direction: column; align-items: stretch; } .an-bar button { flex: 1; min-height: 42px; } }`;
+        document.head.append(css);
+        bar = document.createElement("section"); bar.className = "an-bar"; bar.setAttribute("aria-label", "Analytics choice");
+        bar.innerHTML = `<div><b>Quick question</b><span>Can we track which topics you open? It helps us build better SQL content. Uses Google Analytics and Microsoft Clarity (clicks and scrolling).</span></div>
+          <p><button type="button" data-an="no">Nope</button><button type="button" data-an="yes">Okay</button></p>`;
+        bar.onclick = e => { const b = e.target.closest("[data-an]"); if (b) choose(b.dataset.an === "yes"); };
+        document.body.append(bar);
+      }
+      const tabs = document.querySelector("nav.tabs");                // sit above the phone tab bar where a page has one
+      bar.style.bottom = 12 + (tabs ? tabs.offsetHeight : 0) + "px"; bar.hidden = false;
+    }
+    window.analyticsChoices = ask;
+    document.addEventListener("click", e => { if (e.target.closest && e.target.closest("[data-analytics-choices]")) ask(); });
+    const first = () => { if (live && mustAsk && !saved()) ask(); };
+    document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", first) : first();
+  })();
+</script>
+</head>
+<body>
+<!-- seo:noscript:start (read by crawlers and assistants that do not run scripts; hidden in a normal browser) -->
+<noscript>
+  <h1>SQL Practice Sheet</h1>
+  <p>Free SQL practice sheet: 250 questions under 53 patterns, 150 from LeetCode and 100 on a MySQL practice database, with LeetCode sync and spaced revision.</p>
+  <h2>Sections and their patterns</h2>
+  <ul><li><a href="https://priynshuchouhn.github.io/sql-sheet/">Select, Filter &amp; Sort</a>: SELECT and WHERE, Lists and ranges: IN, BETWEEN, AND, OR and brackets, NULL checks, DISTINCT, ORDER BY, LIMIT and pages</li><li><a href="https://priynshuchouhn.github.io/sql-sheet/">Expressions, Text &amp; Dates</a>: Arithmetic and CASE, LIKE and wildcards, Regular expressions, String functions, Date functions and ranges</li><li><a href="https://priynshuchouhn.github.io/sql-sheet/">Aggregation &amp; Grouping</a>: Totals for a whole table, GROUP BY, HAVING, Find duplicates, Conditional aggregation, Rates and percentages, Pivot rows into columns, Totals from line items</li><li><a href="https://priynshuchouhn.github.io/sql-sheet/">Joins</a>: INNER JOIN, LEFT JOIN: keep the unmatched, Anti-join: rows with no match, Self join, Conditions in ON, not WHERE, CROSS JOIN for a full grid, Aggregate before joining</li><li><a href="https://priynshuchouhn.github.io/sql-sheet/">Subqueries &amp; Set Operations</a>: Compare with an average, Second or Nth highest, Best row per group, EXISTS and NOT EXISTS, ANY and ALL, Matched several, or all, UNION: stack two results</li><li><a href="https://priynshuchouhn.github.io/sql-sheet/">CTEs &amp; Recursion</a>: Break it into steps with WITH, Recursive CTE</li><li><a href="https://priynshuchouhn.github.io/sql-sheet/">Window Functions</a>: Rank rows, Top N per group, Latest or first row per group, Group value beside each row, Running totals and moving averages, Previous and next row: LAG, LEAD, Gaps and islands: streaks, Median</li><li><a href="https://priynshuchouhn.github.io/sql-sheet/">Business Problems</a>: Payments that do not add up, Sold and returned, Retention and churn, User behaviour</li><li><a href="https://priynshuchouhn.github.io/sql-sheet/">Change Data &amp; Design Tables</a>: INSERT and upsert, UPDATE, DELETE, Transactions and rollback, Keys and constraints, Views</li></ul>
+  <h2>Related pages</h2>
+  <ul><li><a href="https://priynshuchouhn.github.io/sql-quick-revision/">SQL Quick Revision</a>: Interactive SQL quick revision guide: 22 topics from SELECT and joins to window functions, with MySQL syntax, flashcards, quizzes and practice questions.</li><li><a href="https://priynshuchouhn.github.io/dsa-sheet/">DSA Pattern Sheet</a>: LeetCode questions grouped by data structure and pattern, with LeetCode sync.</li><li><a href="https://priynshuchouhn.github.io/dsa-quick-revision/">DSA Quick Revision</a>: Data structures and algorithms revision with Java code, Big-O tables and a quiz.</li></ul>
+  <p>This page needs JavaScript for its interactive features.</p>
+</noscript>
+<!-- seo:noscript:end -->
+<header class="top">
+  <div class="bar">
+    <div class="brand">
+      <h1>SQL Practice <mark>Sheet</mark></h1>
+      <p>250 questions under 53 patterns.</p>
+    </div>
+    <label class="search">
+      <input id="q" type="search" placeholder="Search a question, number or pattern…" aria-label="Search questions">
+      <kbd>/</kbd>
+    </label>
+    <button class="btn primary" id="sync-top">⟳ Sync LeetCode</button>
+    <button class="btn icon" id="theme" title="Switch light / dark" aria-label="Switch light or dark theme">◐</button>
+  </div>
+  <div class="filters" id="filters">
+    <span>Level</span>
+    <button class="chip on" data-f="d" data-v="">All</button><button class="chip" data-f="d" data-v="E">Easy</button>
+    <button class="chip" data-f="d" data-v="M">Medium</button><button class="chip" data-f="d" data-v="H">Hard</button>
+    <span>Status</span>
+    <button class="chip on" data-f="s" data-v="">All</button><button class="chip" data-f="s" data-v="todo">To do</button>
+    <button class="chip" data-f="s" data-v="done">Solved</button><button class="chip" data-f="s" data-v="star">★ Revisit</button>
+    <button class="chip" data-f="s" data-v="due">Due</button>
+    <span>From</span>
+    <button class="chip on" data-f="k" data-v="">All</button><button class="chip" data-f="k" data-v="lc" title="Problems on LeetCode">LeetCode</button>
+    <button class="chip" data-f="k" data-v="db" title="Tasks on the SQL100 practice database">SQL100</button>
+    <i class="br"></i><span>Show</span>
+    <button class="chip" data-f="p" data-v="free" aria-pressed="false">Free only</button>
+    <span>Practice</span>
+    <button class="chip" data-f="g" aria-pressed="false" title="Shows questions without their pattern, so you guess it first">Hide patterns</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero" aria-label="Progress">
+    <div class="ring" id="ring"><div><b id="pct">0%</b><small id="tot">0/0</small></div></div>
+    <div class="levels">
+      <div class="lvl" id="l-E" style="--k: var(--easy)">Easy <b></b><i></i></div>
+      <div class="lvl" id="l-M" style="--k: var(--medium)">Medium <b></b><i></i></div>
+      <div class="lvl" id="l-H" style="--k: var(--hard)">Hard <b></b><i></i></div>
+    </div>
+    <div class="acts">
+      <button class="btn primary" id="sync">⟳ Sync with LeetCode</button>
+      <button class="btn" id="pick">🎲 Pick one for me</button>
+      <small><span id="last"></span> · <button class="link" id="sync-opt">Sync options</button></small>
+    </div>
+  </section>
+
+  <section class="card" id="act" aria-label="Daily goal and activity">
+    <div class="stats">
+      <div class="today" id="today"><div class="lvl" style="--k: var(--blue)">Today <b id="td-n"></b><i id="td-bar"></i></div></div>
+      <label class="goal">Daily goal <select id="goal" aria-label="Questions per day"></select></label>
+      <div class="stat fire" title="Days in a row with at least one question"><b id="st-cur">0</b><small>day streak</small></div>
+      <div class="stat"><b id="st-best">0</b><small>best streak</small></div>
+      <div class="stat"><b id="st-days">0</b><small>active days</small></div>
+    </div>
+    <div class="heat-wrap" id="heat-wrap">
+      <div class="months" id="months" aria-hidden="true"></div>
+      <div class="heat" id="heat" role="img" aria-label="Questions per day over the last year"></div>
+    </div>
+    <div class="legend">Less <i></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i> More <span>· the darkest two mean you hit your goal</span></div>
+  </section>
+
+  <section class="card" id="due" aria-label="Due for revision">
+    <h2>Due for revision <span class="count" id="due-n">0</span></h2>
+    <p id="due-note"></p>
+    <div class="deck" id="due-list"></div>
+    <button class="btn sm more" id="due-more" hidden></button>
+  </section>
+
+  <p class="tip">Tick a question when you solve it and it returns for revision after 3, 7 and 21 days. ★ marks one to revisit any time.</p>
+  <p class="tip"><b>#</b> numbers open on LeetCode. <b>Q</b> numbers are SQL100 tasks on a practice shop database: <a class="lk" href="https://github.com/nishchal-muradia/SQL100-X-CodeWithNishchal/blob/main/database.sql" target="_blank" rel="noopener">download database.sql ↗</a>, run it once in MySQL 8, and solve them there. Sync covers LeetCode only, so tick Q tasks yourself.</p>
+  <div id="list"></div>
+  <p id="empty" hidden>Nothing matches those filters. Clear the search or pick “All”.</p>
+  <section id="guess" hidden>
+    <div class="g-head">
+      <div><h2>Guess the pattern</h2><p id="g-note"></p></div>
+      <span class="count" id="g-score" hidden></span>
+      <button class="btn" id="g-new">Shuffle</button>
+    </div>
+    <div class="deck" id="g-list"></div>
+  </section>
+  <p class="kit">Part of one kit: <a id="k-guide" target="_blank" rel="noopener">SQL quick revision</a> for the theory · <a id="k-dsa" target="_blank" rel="noopener">DSA pattern sheet</a> for algorithms</p>
+  <p class="kit" style="margin-top:8px;font-size:12px">This page uses Google Analytics and Microsoft Clarity to see how it is used. <button type="button" data-analytics-choices style="padding:0;border:0;background:none;color:var(--blue);font:inherit;font-weight:650;text-decoration:underline;cursor:pointer">Analytics choices</button></p>
+  <p class="toast" id="toast" role="status" hidden></p>
+</main>
+
+<dialog id="dlg" aria-labelledby="dlg-t">
+  <div class="dl-head"><h2 id="dlg-t">Sync with LeetCode</h2><button class="x" id="dlg-x" aria-label="Close">✕</button></div>
+  <div class="dl-body">
+    <div class="step">
+      <h3>Quick sync <span>last 20 solves</span></h3>
+      <p>Enter your username once. LeetCode only makes your 20 most recent accepted problems public, so use this to stay up to date after the first import.</p>
+      <form class="field" id="u-form">
+        <input id="user" data-clarity-mask="true" placeholder="LeetCode username" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="LeetCode username">
+        <button class="btn primary" id="u-go">Sync</button>
+      </form>
+      <p class="msg" id="u-msg" hidden></p>
+      <p class="fine" id="remembered" hidden>Remembered on this device, so the Sync button works in one tap. <button class="link" id="forget">Forget it</button></p>
+    </div>
+    <div class="step">
+      <h3>Full import <span>everything you solved</span></h3>
+      <p>Your complete solved list is only visible to you when you are logged in, so you bring it over yourself. Nothing is uploaded; it is read in this page.</p>
+      <ol>
+        <li>Log in to LeetCode, then open <a href="https://leetcode.com/api/problems/all/" target="_blank" rel="noopener">leetcode.com/api/problems/all</a>.</li>
+        <li>Select everything on that page and copy it (Ctrl/⌘ + A, then Ctrl/⌘ + C).</li>
+        <li>Click the box below and paste.</li>
+      </ol>
+      <textarea class="drop" id="drop" placeholder="Paste here, or drop the saved file" aria-label="Paste your LeetCode problem list here"></textarea>
+      <div class="or">or <label class="btn">Choose a saved file<input type="file" id="file" accept=".json,.txt,application/json,text/plain" hidden></label></div>
+      <p class="msg" id="f-msg" hidden></p>
+    </div>
+    <p class="fine">Syncing only adds ticks. It never unticks a question you marked yourself. Questions from the full import are not scheduled for revision, because their solve dates are unknown.</p>
+  </div>
+</dialog>
+
+<script>
+// [section, guide topic, pattern, [[LeetCode number, or minus the SQL100 task number, title, E/M/H, premium?, note], ...], guide topics]
+const QUESTIONS = [
+["Select, Filter & Sort","select","SELECT and WHERE",[[-1,"Show every column of every customer","E",0,""],[-2,"List each product’s id, name and price","E",0,""],[-3,"List the delivered orders","E",0,""],[-4,"Products that cost ₹1,000 or more","E",0,""],[-5,"Active products that are in stock","E",0,""],[595,"Big Countries","E",0,""],[1757,"Recyclable and Low Fat Products","E",0,""]],["select"]],
+["Select, Filter & Sort","operators","Lists and ranges: IN, BETWEEN",[[-6,"Customers from Delhi or Mumbai, using IN","E",0,""],[-12,"Active, in-stock products from ₹500 to ₹1,500, priciest first","E",0,""],[-26,"Active products outside categories 1 and 2, using NOT IN","E",0,""],[-27,"Products with stock outside 10–50, using NOT BETWEEN","E",0,""]],["operators"]],
+["Select, Filter & Sort","operators","AND, OR and brackets",[[-13,"Placed or shipped orders that paid for shipping, oldest first","E",0,""],[-24,"Active products that are under ₹500 or out of stock: mind the brackets","M",0,""],[620,"Not Boring Movies","E",0,""]],["operators"]],
+["Select, Filter & Sort","operators","NULL checks",[[-15,"Customers with neither a phone nor a referrer","E",0,""],[-21,"Show “Not provided” where the phone is missing","E",0,""],[-29,"Shipped orders that have an employee assigned","E",0,""],[-30,"Customers outside Delhi with no phone","E",0,""],[584,"Find Customer Referee","E",0,""]],["operators"]],
+["Select, Filter & Sort","select","DISTINCT",[[-7,"Every different order status, once","E",0,""],[-16,"All cities once, A to Z; then count them","E",0,""],[1148,"Article Views I","E",0,""]],["select"]],
+["Select, Filter & Sort","select","ORDER BY, LIMIT and pages",[[-8,"Products from priciest to cheapest, ties by id","E",0,""],[-9,"The five cheapest products, ties by id","E",0,""],[-11,"Delhi and Mumbai customers, sorted by name then id","E",0,""],[-17,"Page 2 of active products, five per page","E",0,""]],["select"]],
+["Expressions, Text & Dates","operators","Arithmetic and CASE",[[-19,"Order 4: each line’s total before and after discount","E",0,""],[-20,"Label stock as out (0), low (1–20) or in stock","E",0,""],[610,"Triangle Judgement","E",0,""],[1873,"Calculate Special Bonus","E",0,""],[608,"Tree Node","M",0,""],[1468,"Calculate Salaries","M",1,""]],["operators"]],
+["Expressions, Text & Dates","operators","LIKE and wildcards",[[-14,"Products with “Book” in the name; then customers starting with A","E",0,""],[-25,"Active products without “Book” in the name","E",0,""],[-28,"Customers whose second letter is “a”","E",0,""],[1527,"Patients With a Condition","E",0,""],[3475,"DNA Pattern Recognition","M",0,""]],["operators"]],
+["Expressions, Text & Dates","operators","Regular expressions",[[1517,"Find Users With Valid E-Mails","E",0,""],[3436,"Find Valid Emails","E",0,""],[3465,"Find Products with Valid Serial Numbers","E",0,""],[3451,"Find Invalid IP Addresses","H",0,""]],["operators"]],
+["Expressions, Text & Dates","functions","String functions",[[-22,"Each customer’s email domain and name length","E",0,""],[1484,"Group Sold Products By The Date","E",0,""],[1667,"Fix Names in a Table","E",0,""],[1683,"Invalid Tweets","E",0,""],[3374,"First Letter Capitalization II","H",0,""],[1543,"Fix Product Name Format","E",1,""]],["functions"]],
+["Expressions, Text & Dates","functions","Date functions and ranges",[[-18,"Every order from January 2025, including late on the 31st","E",0,""],[-23,"Delivered orders that took more than five days","E",0,""],[197,"Rising Temperature","E",0,""],[1141,"User Activity for the Past 30 Days I","E",0,""],[1327,"List the Products Ordered in a Period","E",0,""],[1890,"The Latest Login in 2020","E",0,""],[1853,"Convert Date Format","E",1,""]],["functions"]],
+["Aggregation & Grouping","aggregates","Totals for a whole table",[[-10,"How many orders are there?","E",0,""],[-31,"Product count, min, max and average price, total stock","E",0,""],[-32,"All customers, with a phone, without a phone: one query","E",0,""],[2082,"The Number of Rich Customers","E",1,""]],["aggregates"]],
+["Aggregation & Grouping","aggregates","GROUP BY",[[-33,"Customers per city, biggest city first","E",0,""],[-41,"Orders, buyers and orders per buyer for each month of 2025","M",0,""],[-44,"Orders and shipping fees per status","E",0,""],[511,"Game Play Analysis I","E",0,""],[1693,"Daily Leads and Partners","E",0,""],[1729,"Find Followers Count","E",0,""],[1741,"Find Total Time Spent by Each Employee","E",0,""],[2356,"Number of Unique Subjects Taught by Each Teacher","E",0,""]],["aggregates"]],
+["Aggregation & Grouping","aggregates","HAVING",[[-34,"Customers with five or more orders","E",0,""],[-35,"Customers with four or more delivered orders in Jan–Jun 2025","M",0,""],[-42,"Products rated 3 or more on average, from two or more reviews","M",0,""],[-45,"Headcount and average salary of departments with three or more people","M",0,""],[-87,"Customers with two or more delivered orders","E",0,""],[596,"Classes With at Least 5 Students","E",0,""],[1050,"Actors and Directors Who Cooperated At Least Three Times","E",0,""],[1587,"Bank Account Summary II","E",0,""],[3611,"Find Overbooked Employees","M",0,""]],["aggregates"]],
+["Aggregation & Grouping","aggregates","Find duplicates",[[-43,"Employee names that appear more than once","E",0,""],[-46,"Salaries earned by more than one person","E",0,""],[182,"Duplicate Emails","E",0,""],[619,"Biggest Single Number","E",0,""],[585,"Investments in 2016","M",0,""]],["aggregates"]],
+["Aggregation & Grouping","aggregates","Conditional aggregation",[[-37,"Total, delivered, cancelled and open orders per customer","M",0,""],[1193,"Monthly Transactions I","M",0,""],[1393,"Capital Gain/Loss","M",0,""],[3220,"Odd and Even Transactions","M",0,""],[3497,"Analyze Subscription Conversion","M",0,""],[3601,"Find Drivers with Improved Fuel Efficiency","M",0,""]],["aggregates"]],
+["Aggregation & Grouping","aggregates","Rates and percentages",[[-40,"Attempts, successes, failures and success rate per payment method","M",0,""],[1211,"Queries Quality and Percentage","E",0,""],[1633,"Percentage of Users Attended a Contest","E",0,""],[1661,"Average Time of Process per Machine","E",0,""],[1934,"Confirmation Rate","M",0,""],[262,"Trips and Users","H",0,""],[1322,"Ads Performance","E",1,""]],["aggregates"]],
+["Aggregation & Grouping","aggregates","Pivot rows into columns",[[1179,"Reformat Department Table","E",0,""],[1777,"Product's Price for Each Store","E",1,""],[618,"Students Report By Geography","H",1,""]],["aggregates"]],
+["Aggregation & Grouping","aggregates","Totals from line items",[[-36,"Item sales and amount payable per order, shipping added once","E",0,""],[-38,"Average payable amount of a delivered order","M",0,""],[-39,"Units, sales and different buyers per category","M",0,""],[1251,"Average Selling Price","E",0,""],[1677,"Product's Worth Over Invoices","E",1,""]],["aggregates","joins"]],
+["Joins","joins","INNER JOIN",[[-47,"Each order with its customer’s name and city","E",0,""],[-61,"Customers who bought from the Books category","M",0,""],[-62,"Every item of every delivered order, with names","E",0,""],[1068,"Product Sales Analysis I","E",0,""],[1075,"Project Employees I","E",0,""],[3570,"Find Books with No Available Copies","E",0,""]],["joins"]],
+["Joins","joins","LEFT JOIN: keep the unmatched",[[-48,"Orders per customer, zeros included","E",0,""],[-51,"Products per category, empty categories included","E",0,""],[-54,"Each order with its employee and department, if assigned","M",0,""],[175,"Combine Two Tables","E",0,""],[577,"Employee Bonus","E",0,""],[1378,"Replace Employee ID With The Unique Identifier","E",0,""],[1407,"Top Travellers","E",0,""]],["joins"]],
+["Joins","joins","Anti-join: rows with no match",[[-49,"Customers with no orders, using LEFT JOIN","E",0,""],[-50,"Products that nobody ever ordered","E",0,""],[-57,"Reviews by people who never bought the product","M",0,""],[183,"Customers Who Never Order","E",0,""],[607,"Sales Person","E",0,""],[1581,"Customer Who Visited but Did Not Make Any Transactions","E",0,""],[1978,"Employees Whose Manager Left the Company","E",0,""],[1350,"Students With Invalid Departments","E",1,""],[1607,"Sellers With No Sales","E",1,""]],["joins"]],
+["Joins","joins","Self join",[[-52,"Each employee with their manager, if any","M",0,""],[-53,"Employees who earn more than their manager","M",0,""],[-60,"How many people each customer referred directly","M",0,""],[-64,"Each referred customer with their referrer’s name","E",0,""],[181,"Employees Earning More Than Their Managers","E",0,""],[1731,"The Number of Employees Which Report to Each Employee","E",0,""],[570,"Managers with at Least 5 Direct Reports","M",0,""],[3521,"Find Product Recommendation Pairs","M",0,""],[3554,"Find Category Recommendation Pairs","H",0,""],[613,"Shortest Distance in a Line","E",1,""]],["joins"]],
+["Joins","joins","Conditions in ON, not WHERE",[[-55,"Delivered orders per customer, zeros included","M",0,""],[-56,"Each wishlist entry, and whether it was bought","M",0,""],[-63,"Customer and product pairs both wishlisted and reviewed","M",0,""],[1158,"Market Analysis I","M",0,""]],["joins"]],
+["Joins","joins","CROSS JOIN for a full grid",[[1280,"Students and Examinations","E",0,""],[1623,"All Valid Triplets That Can Represent a Country","E",1,""],[2339,"All the Matches of the League","E",1,""]],["joins"]],
+["Joins","joins","Aggregate before joining",[[-59,"Sales, payments and refunds per order, with no double counting","M",0,""],[1364,"Number of Trusted Contacts of a Customer","M",1,""],[1555,"Bank Account Summary","M",1,""]],["joins"]],
+["Subqueries & Set Operations","subqueries","Compare with an average",[[-65,"Products above the overall average price","E",0,""],[-66,"Products above their own category’s average price","M",0,""],[-69,"Buyers whose net sales beat the average buyer’s","H",0,""],[3793,"Find Users with High Token Usage","E",0,""],[1126,"Active Businesses","M",1,""],[1867,"Orders With Maximum Quantity Above Average","M",1,""]],["subqueries"]],
+["Subqueries & Set Operations","subqueries","Second or Nth highest",[[-67,"Second-highest salary, without LIMIT or window functions","M",0,""],[176,"Second Highest Salary","M",0,""],[177,"Nth Highest Salary","M",0,""]],["subqueries"]],
+["Subqueries & Set Operations","subqueries","Best row per group",[[-68,"Highest-paid people per department, ties included, by subquery","M",0,""],[-70,"Each customer’s latest order or orders, by correlated subquery","M",0,""],[184,"Department Highest Salary","M",0,""],[1070,"Product Sales Analysis III","M",0,""],[512,"Game Play Analysis II","E",1,""]],["subqueries"]],
+["Subqueries & Set Operations","subqueries","EXISTS and NOT EXISTS",[[-71,"Bought product 1 but never product 2","M",0,""],[-72,"No orders: with NOT EXISTS, then with NOT IN","M",0,""],[-74,"Customers with both a wishlist entry and a review","M",0,""],[1084,"Sales Analysis III","E",0,""],[1083,"Sales Analysis II","E",1,""],[1398,"Customers Who Bought Products A and B but Not C","M",1,""]],["subqueries"]],
+["Subqueries & Set Operations","subqueries","ANY and ALL",[[-75,"Paid more than all, then any, of department 4","M",0,""],[586,"Customer Placing the Largest Number of Orders","E",0,""],[1076,"Project Employees II","E",1,""],[1082,"Sales Analysis I","E",1,""]],["subqueries"]],
+["Subqueries & Set Operations","aggregates","Matched several, or all",[[-58,"Products bought by two or more different customers","M",0,""],[-90,"Customers who bought in both January and February 2025","M",0,""],[-91,"Customers who bought from two or more categories","M",0,""],[1045,"Customers Who Bought All Products","M",0,""]],["aggregates","subqueries"]],
+["Subqueries & Set Operations","set-operations","UNION: stack two results",[[-73,"Delhi customers plus delivered buyers: UNION, then UNION ALL","M",0,""],[1795,"Rearrange Products Table","E",0,""],[1965,"Employees With Missing Information","E",0,""],[602,"Friend Requests II: Who Has the Most Friends","M",0,""],[1341,"Movie Rating","M",0,""],[1907,"Count Salary Categories","M",0,""]],["set-operations"]],
+["CTEs & Recursion","ctes","Break it into steps with WITH",[[-76,"Delivered orders above that customer’s own average","M",0,""],[-77,"Ordered in January 2025 but not in February","M",0,""],[3586,"Find COVID Recovery Patients","M",0,""],[1132,"Reported Posts II","M",1,""]],["ctes"]],
+["CTEs & Recursion","ctes","Recursive CTE",[[3482,"Analyze Organization Hierarchy","H",0,""],[1270,"All People Report to the Given Manager","M",1,""],[1613,"Find the Missing IDs","M",1,""],[1384,"Total Sales Amount by Year","H",1,""]],["ctes"]],
+["Window Functions","windows","Rank rows",[[178,"Rank Scores","M",0,""],[1831,"Maximum Transaction Each Day","M",1,""],[1875,"Group Employees of the Same Salary","M",1,""]],["windows"]],
+["Window Functions","windows","Top N per group",[[-78,"Top three salary levels per department, ties included","M",0,""],[-81,"Two best-selling products per category, ties included","H",0,""],[3564,"Seasonal Sales Analysis","M",0,""],[185,"Department Top Three Salaries","H",0,""],[1532,"The Most Recent Three Orders","M",1,""],[2324,"Product Sales Analysis IV","M",1,""]],["windows"]],
+["Window Functions","windows","Latest or first row per group",[[-79,"Each customer’s latest order, exactly one","M",0,""],[-84,"The newest review of each product","M",0,""],[1789,"Primary Department for Each Employee","E",0,""],[1164,"Product Price at a Given Date","M",0,""],[1174,"Immediate Food Delivery II","M",0,""],[3421,"Find Students Who Improved","M",0,""],[3626,"Find Stores with Inventory Imbalance","M",0,""],[1549,"The Most Recent Orders for Each Product","M",1,""]],["windows"]],
+["Window Functions","windows","Group value beside each row",[[-82,"Employees above their department’s average, both numbers shown","M",0,""],[-83,"Each customer’s biggest delivered order or orders","M",0,""],[1303,"Find the Team Size","E",1,""],[1077,"Project Employees III","M",1,""]],["windows"]],
+["Window Functions","windows","Running totals and moving averages",[[-80,"Running payable total per customer","M",0,""],[1204,"Last Person to Fit in the Bus","M",0,""],[1321,"Restaurant Growth","M",0,""],[534,"Game Play Analysis III","M",1,""],[1308,"Running Total for Different Genders","M",1,""],[579,"Find Cumulative Salary of an Employee","H",1,""]],["windows"]],
+["Window Functions","windows","Previous and next row: LAG, LEAD",[[180,"Consecutive Numbers","M",0,""],[626,"Exchange Seats","M",0,""],[3580,"Find Consistently Improving Employees","M",0,""],[3764,"Most Common Course Pairs","H",0,""],[1709,"Biggest Window Between Visits","M",1,""]],["windows"]],
+["Window Functions","windows","Gaps and islands: streaks",[[601,"Human Traffic of Stadium","H",0,""],[3617,"Find Students with Study Spiral Pattern","H",0,""],[3832,"Find Users with Persistent Behavior Patterns","H",0,""],[603,"Consecutive Available Seats","E",1,""],[1285,"Find the Start and End Number of Continuous Ranges","M",1,""],[1454,"Active Users","M",1,""]],["windows"]],
+["Window Functions","windows","Median",[[569,"Median Employee Salary","H",1,""],[571,"Find Median Given Frequency of Numbers","H",1,""]],["windows"]],
+["Business Problems","joins","Payments that do not add up",[[-85,"Live orders with no successful payment","M",0,""],[-86,"Live orders where paid and payable do not match","M",0,""],[-88,"Cancelled orders that were still paid for","M",0,""],[1205,"Monthly Transactions II","M",1,""]],["joins","aggregates"]],
+["Business Problems","joins","Sold and returned",[[-89,"Units sold and units returned per product","H",0,""],[1445,"Apples & Oranges","M",1,""]],["joins"]],
+["Business Problems","windows","Retention and churn",[[550,"Game Play Analysis IV","M",0,""],[3657,"Find Loyal Customers","M",0,""],[3716,"Find Churn Risk Customers","M",0,""],[1097,"Game Play Analysis V","H",1,""]],["windows","aggregates"]],
+["Business Problems","aggregates","User behaviour",[[3642,"Find Books with Polarized Opinions","M",0,""],[3705,"Find Golden Hour Customers","M",0,""],[3808,"Find Emotionally Consistent Users","M",0,""],[3673,"Find Zombie Sessions","H",0,""]],["aggregates"]],
+["Change Data & Design Tables","tables-dml","INSERT and upsert",[[-92,"Insert customer 9001, check the row, roll back","E",0,""],[-95,"Add to a wishlist, or refresh the date if it is there","M",0,""],[-98,"Copy cancelled orders to a new table, safely twice","M",0,""]],["tables-dml"]],
+["Change Data & Design Tables","tables-dml","UPDATE",[[-93,"Raise active Books prices by 10%, check, roll back","M",0,""],[627,"Swap Sex of Employees","E",0,""]],["tables-dml"]],
+["Change Data & Design Tables","tables-dml","DELETE",[[-94,"Delete old wishlist entries that were never bought, roll back","M",0,""],[196,"Delete Duplicate Emails","E",0,""]],["tables-dml"]],
+["Change Data & Design Tables","transactions","Transactions and rollback",[[-96,"Change a phone number, then prove that rollback works","E",0,""],[-97,"Sell two units only if two are left","H",0,""]],["transactions"]],
+["Change Data & Design Tables","keys","Keys and constraints",[[-99,"Build a cart table with keys, a CHECK and a unique pair","M",0,""]],["keys","tables-dml"]],
+["Change Data & Design Tables","views-indexes","Views",[[-100,"Create a sales-per-customer view and query it","M",0,""]],["views-indexes"]]
+];
+// SQL100 task → [section in QUESTIONS.md, heading in ANSWERS.md]
+const TASK_AT = {"1":["beginner-warm-up","1-write-a-sql-query-to-show-all-columns-for-every-customer"],"2":["beginner-warm-up","2-write-a-sql-query-to-show-only-the-id-name-and-price-of-every-product"],"3":["beginner-warm-up","3-write-a-sql-query-to-show-all-orders-whose-status-is-delivered"],"4":["beginner-warm-up","4-write-a-sql-query-to-find-products-priced-at-1000-or-more"],"5":["beginner-warm-up","5-write-a-sql-query-to-find-active-products-with-stock-greater-than-zero"],"6":["beginner-warm-up","6-write-a-sql-query-to-find-customers-whose-city-is-either-delhi-or-mumbai-using-in"],"7":["beginner-warm-up","7-write-a-sql-query-to-list-the-distinct-statuses-found-in-the-orders-table"],"8":["beginner-warm-up","8-write-a-sql-query-to-list-products-from-highest-to-lowest-price-breaking-ties-by-product_id"],"9":["beginner-warm-up","9-write-a-sql-query-to-show-the-five-cheapest-products-breaking-price-ties-by-product_id"],"10":["beginner-warm-up","10-write-a-sql-query-to-count-the-total-number-of-orders"],"11":["querying-filtering-and-expressions","11-write-a-sql-query-to-list-customers-from-delhi-or-mumbai-sorted-by-full_name-and-then-customer_id"],"12":["querying-filtering-and-expressions","12-write-a-sql-query-to-find-active-products-priced-between-500-and-1500-inclusive-with-stock-greater-than-zero-sort-by-price-descending-then-product_id"],"13":["querying-filtering-and-expressions","13-write-a-sql-query-to-find-orders-whose-status-is-placed-or-shipped-excluding-orders-with-free-shipping-sort-by-ordered_at-then-order_id"],"14":["querying-filtering-and-expressions","14-write-a-sql-query-to-find-products-whose-name-contains-book-and-customers-whose-name-begins-with-a-write-two-queries-using-the-database-collation"],"15":["querying-filtering-and-expressions","15-write-a-sql-query-to-find-customers-with-no-phone-number-and-no-referrer-do-not-compare-null-using-the-equality-operator"],"16":["querying-filtering-and-expressions","16-write-a-sql-query-to-list-each-city-once-alphabetically-write-a-separate-query-counting-distinct-cities"],"17":["querying-filtering-and-expressions","17-write-a-sql-query-to-return-the-second-page-of-active-products-using-five-rows-per-page-sorted-by-price-descending-and-product_id-ascending"],"18":["querying-filtering-and-expressions","18-write-a-sql-query-to-find-every-order-placed-in-january-2025-including-orders-late-on-january-31-use-an-inclusive-start-and-exclusive-end-timestamp"],"19":["querying-filtering-and-expressions","19-write-a-sql-query-to-calculate-each-lines-subtotal-before-discount-and-line-sales-after-discount-for-order-4"],"20":["querying-filtering-and-expressions","20-write-a-sql-query-to-label-each-product-out_of_stock-when-stock-is-zero-low_stock-when-stock-is-120-and-in_stock-otherwise"],"21":["querying-filtering-and-expressions","21-write-a-sql-query-to-show-each-customer-with-phone_display-equal-to-their-phone-or-not-provided-when-it-is-null"],"22":["querying-filtering-and-expressions","22-write-a-sql-query-to-produce-each-customers-lowercase-email-domain-and-the-character-length-of-their-full-name"],"23":["querying-filtering-and-expressions","23-write-a-sql-query-to-calculate-calendar-days-from-order-date-to-delivery-date-for-delivered-orders-return-only-those-taking-more-than-five-days"],"24":["querying-filtering-and-expressions","24-write-a-sql-query-to-find-active-products-where-either-price-is-below-500-or-stock-is-zero-explain-why-dropping-the-parentheses-can-change-the-result"],"25":["querying-filtering-and-expressions","25-write-a-sql-query-to-list-active-products-whose-name-does-not-contain-the-text-book-anywhere-sorted-by-product_id"],"26":["querying-filtering-and-expressions","26-write-a-sql-query-to-find-active-products-whose-category_id-is-not-in-categories-1-or-2-use-not-in-and-sort-by-product_id"],"27":["querying-filtering-and-expressions","27-write-a-sql-query-to-find-products-whose-stock-quantity-is-outside-the-inclusive-range-1050-use-not-between-and-include-products-with-zero-stock"],"28":["querying-filtering-and-expressions","28-write-a-sql-query-to-find-customers-whose-second-character-in-full_name-is-a-use-the-single-character-wildcard-in-like"],"29":["querying-filtering-and-expressions","29-write-a-sql-query-to-find-shipped-orders-assigned-to-an-employee-use-is-not-null-on-employee_id-and-return-the-order-id-employee-id-and-order-timestamp"],"30":["querying-filtering-and-expressions","30-write-a-sql-query-to-find-customers-outside-delhi-whose-phone-number-is-missing-use--for-the-city-comparison-and-the-correct-null-condition-for-the-phone"],"31":["aggregation-and-grouping","31-write-a-sql-query-to-find-the-product-count-minimum-price-maximum-price-average-price-rounded-to-two-decimals-and-total-stock-quantity"],"32":["aggregation-and-grouping","32-write-a-sql-query-to-count-all-customers-customers-with-a-phone-and-customers-without-a-phone-in-one-query"],"33":["aggregation-and-grouping","33-write-a-sql-query-to-count-customers-in-each-city-order-by-count-descending-and-city-ascending"],"34":["aggregation-and-grouping","34-write-a-sql-query-to-find-customers-with-at-least-five-orders-of-any-status"],"35":["aggregation-and-grouping","35-write-a-sql-query-to-find-customers-with-at-least-four-orders-among-delivered-orders-placed-during-januaryjune-2025"],"36":["aggregation-and-grouping","36-write-a-sql-query-to-calculate-item-sales-and-payable-amount-for-every-order-including-cancelled-orders-add-each-orders-shipping-fee-exactly-once"],"37":["aggregation-and-grouping","37-write-a-sql-query-to-count-total-delivered-cancelled-and-currently-open-orders-for-every-customer-who-has-orders-open-means-placed-or-shipped"],"38":["aggregation-and-grouping","38-write-a-sql-query-to-find-average-payable-amount-across-delivered-orders-calculate-each-orders-total-before-taking-the-average"],"39":["aggregation-and-grouping","39-write-a-sql-query-to-calculate-units-sold-sales-and-distinct-buyers-for-categories-with-delivered-sales-ignore-returns"],"40":["aggregation-and-grouping","40-write-a-sql-query-to-count-attempts-successes-and-failures-for-each-payment-method-calculate-successful-amount-and-attempt-success-rate-as-a-percentage"],"41":["aggregation-and-grouping","41-write-a-sql-query-to-count-orders-unique-ordering-customers-and-orders-per-customer-for-each-month-with-orders-in-2025-include-every-status"],"42":["aggregation-and-grouping","42-write-a-sql-query-to-find-products-with-at-least-two-reviews-and-average-rating-of-at-least-3-include-average-rating-and-review-count"],"43":["aggregation-and-grouping","43-write-a-sql-query-to-find-employee-names-that-appear-more-than-once-show-each-name-and-its-number-of-occurrences"],"44":["aggregation-and-grouping","44-write-a-sql-query-to-count-orders-in-each-status-and-show-the-total-shipping-fees-for-that-status-include-every-status-present-in-the-orders-table"],"45":["aggregation-and-grouping","45-write-a-sql-query-to-show-each-departments-employee-count-and-average-salary-return-only-departments-with-at-least-three-employees-using-having"],"46":["aggregation-and-grouping","46-write-a-sql-query-to-find-salary-amounts-earned-by-more-than-one-employee-show-each-salary-and-the-number-of-employees-earning-it"],"47":["joins-and-relationship-reasoning","47-write-a-sql-query-to-list-each-order-with-the-customers-name-and-city-regardless-of-order-status"],"48":["joins-and-relationship-reasoning","48-write-a-sql-query-to-return-every-customer-with-their-number-of-orders-including-customers-with-zero-orders"],"49":["joins-and-relationship-reasoning","49-write-a-sql-query-to-find-customers-who-have-never-placed-an-order-using-a-left-join"],"50":["joins-and-relationship-reasoning","50-write-a-sql-query-to-find-products-that-have-never-appeared-in-order_items-regardless-of-order-status"],"51":["joins-and-relationship-reasoning","51-write-a-sql-query-to-return-every-category-with-its-number-of-products-including-categories-with-no-products"],"52":["joins-and-relationship-reasoning","52-write-a-sql-query-to-show-every-employee-alongside-their-managers-name-including-employees-without-a-manager"],"53":["joins-and-relationship-reasoning","53-write-a-sql-query-to-find-employees-who-earn-more-than-their-immediate-manager"],"54":["joins-and-relationship-reasoning","54-write-a-sql-query-to-show-each-order-with-its-handling-employee-and-that-employees-department-include-orders-with-no-assigned-employee"],"55":["joins-and-relationship-reasoning","55-write-a-sql-query-to-count-each-customers-delivered-orders-using-a-left-join-including-customers-with-zero-delivered-orders-place-the-status-condition-so-those-customers-remain-in-the-result"],"56":["joins-and-relationship-reasoning","56-write-a-sql-query-to-show-each-wishlist-entry-and-whether-that-customer-has-purchased-the-product-in-a-delivered-order-return-exactly-one-row-per-wishlist-entry"],"57":["joins-and-relationship-reasoning","57-write-a-sql-query-to-find-reviews-written-by-customers-who-have-never-purchased-the-reviewed-product-in-a-delivered-order"],"58":["joins-and-relationship-reasoning","58-write-a-sql-query-to-find-products-purchased-by-at-least-two-different-customers-in-delivered-orders-show-each-product-and-its-number-of-distinct-buyers"],"59":["joins-and-relationship-reasoning","59-write-a-sql-query-to-show-each-orders-item-sales-total-successful-payments-and-total-approved-refunds-include-orders-with-no-payments-or-refunds-and-avoid-multiplying-amounts-when-joining-the-tables"],"60":["joins-and-relationship-reasoning","60-write-a-sql-query-to-show-each-customer-who-referred-another-customer-along-with-their-number-of-direct-referrals-count-each-referred-customer-once"],"61":["joins-and-relationship-reasoning","61-write-a-sql-query-to-find-customers-who-purchased-a-product-from-the-books-category-in-a-delivered-order-return-each-customer-only-once"],"62":["joins-and-relationship-reasoning","62-write-a-sql-query-to-list-the-items-in-delivered-orders-showing-order-id-customer-name-product-name-quantity-and-price-charged-per-unit-return-one-row-per-order-item"],"63":["joins-and-relationship-reasoning","63-write-a-sql-query-to-find-customer-product-pairs-that-appear-in-both-wishlist-and-reviews-show-the-customer-product-and-rating-match-on-both-customer-id-and-product-id"],"64":["joins-and-relationship-reasoning","64-write-a-sql-query-to-show-each-referred-customer-alongside-the-name-of-the-customer-who-referred-them-return-one-row-per-referral-and-exclude-customers-with-no-referrer"],"65":["subqueries-ctes-and-set-reasoning","65-write-a-sql-query-to-find-products-priced-above-the-average-price-of-all-products"],"66":["subqueries-ctes-and-set-reasoning","66-write-a-sql-query-to-find-products-priced-above-the-average-price-of-products-in-their-own-category"],"67":["subqueries-ctes-and-set-reasoning","67-write-a-sql-query-to-return-the-second-highest-distinct-company-salary-without-using-limit-or-window-functions-return-one-row-with-null-if-no-second-highest-salary-exists"],"68":["subqueries-ctes-and-set-reasoning","68-write-a-sql-query-to-find-the-highest-paid-employee-or-employees-in-each-department-including-salary-ties-use-a-subquery-rather-than-a-window-function"],"69":["subqueries-ctes-and-set-reasoning","69-write-a-sql-query-to-find-buyers-whose-delivered-order-sales-exceed-the-average-delivered-order-sales-per-buyer-calculate-sales-from-order-items-after-discounts-then-subtract-approved-refunds"],"70":["subqueries-ctes-and-set-reasoning","70-write-a-sql-query-to-return-every-order-tied-for-the-latest-order-timestamp-for-its-customer-use-a-correlated-subquery"],"71":["subqueries-ctes-and-set-reasoning","71-write-a-sql-query-to-find-customers-who-bought-product-1-in-a-delivered-order-but-have-never-bought-product-2-in-a-delivered-order"],"72":["subqueries-ctes-and-set-reasoning","72-write-a-sql-query-to-find-customers-with-no-orders-using-not-exists-write-a-second-query-using-not-in-on-orderscustomer_id-and-explain-what-would-happen-if-the-subquery-could-return-null"],"73":["subqueries-ctes-and-set-reasoning","73-write-a-sql-query-to-combine-delhi-customers-and-customers-with-a-delivered-order-using-union-returning-each-customer-id-once-write-another-query-using-union-all-to-show-how-many-times-each-id-appears-across-the-two-groups"],"74":["subqueries-ctes-and-set-reasoning","74-write-a-sql-query-to-find-customers-who-have-both-a-wishlist-entry-and-a-review-the-wishlist-and-review-can-be-for-different-products-use-exists"],"75":["subqueries-ctes-and-set-reasoning","75-write-a-sql-query-to-find-employees-earning-more-than-every-employee-in-department-4-using--all-write-another-using--any-and-explain-the-difference-in-the-results"],"76":["subqueries-ctes-and-set-reasoning","76-write-a-sql-query-to-find-delivered-orders-whose-payable-amount-exceeds-that-customers-average-delivered-order-payable-amount-use-ctes-payable-amount-is-item-sales-after-discounts-plus-shipping"],"77":["subqueries-ctes-and-set-reasoning","77-write-a-sql-query-to-find-customers-who-placed-an-order-in-january-2025-but-placed-no-order-in-february-2025-use-ctes-to-define-the-two-customer-groups-include-every-order-status"],"78":["window-functions-and-ranking","78-write-a-sql-query-to-find-employees-in-the-top-three-distinct-salary-levels-within-each-department-include-ties"],"79":["window-functions-and-ranking","79-write-a-sql-query-to-return-the-latest-order-for-each-customer-who-has-ordered-if-timestamps-tie-choose-the-greatest-order_id"],"80":["window-functions-and-ranking","80-write-a-sql-query-to-show-each-delivered-orders-payable-amount-and-that-customers-running-payable-total-order-by-ordered_at-then-order_id"],"81":["window-functions-and-ranking","81-write-a-sql-query-to-find-the-two-best-selling-products-by-units-sold-in-each-category-using-delivered-orders-include-ties"],"82":["window-functions-and-ranking","82-write-a-sql-query-to-find-employees-earning-more-than-their-departments-average-salary-showing-both-amounts"],"83":["window-functions-and-ranking","83-write-a-sql-query-to-return-every-delivered-order-tied-for-its-customers-highest-payable-amount"],"84":["window-functions-and-ranking","84-write-a-sql-query-to-return-the-most-recent-review-for-each-product-with-reviews-break-timestamp-ties-by-greatest-review_id"],"85":["interview-business-problems-and-edge-cases","85-write-a-sql-query-to-find-non-cancelled-orders-with-no-successful-payment-including-orders-with-failed-payment-attempts"],"86":["interview-business-problems-and-edge-cases","86-write-a-sql-query-to-find-non-cancelled-orders-where-the-total-of-successful-payments-differs-from-the-payable-amount-show-both-amounts-and-the-difference-calculate-the-order-total-before-joining-payments"],"87":["interview-business-problems-and-edge-cases","87-write-a-sql-query-to-find-customers-with-at-least-two-delivered-orders-show-each-customers-delivered-order-count"],"88":["interview-business-problems-and-edge-cases","88-write-a-sql-query-to-find-cancelled-orders-that-have-a-successful-payment-return-each-order-once-even-if-it-has-multiple-payments"],"89":["interview-business-problems-and-edge-cases","89-write-a-sql-query-to-show-each-products-units-sold-through-delivered-orders-and-units-returned-through-approved-returns-avoid-counting-sold-units-more-than-once-when-a-product-has-multiple-return-records"],"90":["interview-business-problems-and-edge-cases","90-write-a-sql-query-to-find-customers-with-a-delivered-purchase-in-both-january-and-february-2025-return-each-customer-once"],"91":["interview-business-problems-and-edge-cases","91-write-a-sql-query-to-find-customers-who-bought-products-from-at-least-two-different-categories-through-delivered-orders-show-their-number-of-distinct-categories"],"92":["insert-update-delete-and-transactions","92-write-a-sql-query-to-insert-customer-9001-test-learner-learner9001exampletest-pune-null-phone-referrer-1-registered_at-2025-07-15-100000-select-the-inserted-row-to-verify-it-then-roll-back-the-transaction"],"93":["insert-update-delete-and-transactions","93-write-a-sql-query-to-increase-prices-of-active-products-in-the-books-category-by-10-round-prices-to-two-decimal-places-run-the-update-in-a-transaction-inspect-the-affected-products-then-roll-back"],"94":["insert-update-delete-and-transactions","94-write-a-sql-query-to-delete-wishlist-entries-added-before-2025-06-20-when-the-customer-has-never-bought-that-product-in-a-delivered-order-inspect-the-affected-rows-first-then-perform-the-deletion-in-a-transaction-and-roll-back"],"95":["insert-update-delete-and-transactions","95-write-a-sql-query-to-add-product-25-to-customer-1s-wishlist-with-timestamp-2025-07-15-100000-if-that-customer-product-pair-already-exists-update-its-timestamp-instead-use-mysqls-upsert-syntax-verify-the-row-then-roll-back"],"96":["insert-update-delete-and-transactions","96-write-a-sql-query-to-update-customer-1s-phone-number-inside-a-transaction-select-the-changed-row-roll-back-and-select-it-again-to-demonstrate-the-rollback"],"97":["insert-update-delete-and-transactions","97-write-a-sql-query-to-reduce-product-1s-stock-by-two-only-if-at-least-two-units-remain-run-it-in-a-transaction-commit-only-when-one-row-was-updated-otherwise-roll-back-explain-why-the-condition-prevents-two-buyers-from-reserving-the-same-last-units"],"98":["insert-update-delete-and-transactions","98-write-a-sql-query-to-copy-cancelled-orders-into-a-new-practice_cancelled_orders-table-using-insert--select-give-the-table-order_id-as-its-primary-key-prevent-duplicate-copies-on-a-second-run-check-the-copied-rows-then-drop-the-practice-table"],"99":["table-design-views-and-database-features","99-write-a-sql-query-to-create-practice_cart_items-with-a-primary-key-foreign-keys-to-customers-and-products-a-positive-quantity-check-and-a-unique-customer-product-pair-add-a-nullable-note-column-using-alter-table-insert-a-valid-row-then-test-the-duplicate-pair-and-invalid-quantity-constraints-separately-drop-the-practice-table-afterward"],"100":["table-design-views-and-database-features","100-write-a-sql-query-to-create-a-view-showing-every-customers-delivered-order-count-and-delivered-sales-after-discounts-including-customers-with-zero-orders-query-the-view-for-customers-with-sales-above-10000-then-drop-it-avoid-counting-an-orders-items-more-than-once"]};
+
+// Your own sync relay, shared with the DSA sheet (code in dsa-sheet/relay). Leave empty to use the public mirrors only.
+const RELAY = "https://dsa-sheet-sync.priynshuchouhn.workers.dev";
+const SITE = { guide: "https://priynshuchouhn.github.io/sql-quick-revision/", dsa: "https://priynshuchouhn.github.io/dsa-sheet/" };
+const REPO = "https://github.com/nishchal-muradia/SQL100-X-CodeWithNishchal";                      // practice database, questions and answers
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const store = { get: (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
+                set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+const slug = t => t.toLowerCase().replace(/[^a-z0-9 \-]/g, "").replace(/[ \-]+/g, "-").replace(/^-|-$/g, "");
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const DIFF = { E: "Easy", M: "Medium", H: "Hard" };
+
+// ---------- days ----------
+const key = d => { d = new Date(d); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+const asDate = k => { const [y, m, d] = k.split("-").map(Number); return new Date(y, m - 1, d); };
+const addDays = (k, n) => { const d = asDate(k); d.setDate(d.getDate() + n); return key(d); };
+const today = () => key(Date.now());
+const nice = k => asDate(k).toLocaleDateString(undefined, { day: "numeric", month: "short" });
+
+// ---------- saved state ----------
+const SKEY = "sql-solved";                            // shared with the SQL quick revision guide
+let solved = new Set(store.get(SKEY, [])), starred = new Set(store.get("sql-sheet-star", [])), synced = new Set(store.get("sql-sheet-synced", []));
+const GAPS = [3, 7, 21];                              // days until review 1, 2 and 3
+let rev = store.get("sql-sheet-rev", {});             // question number → [reviews done, day the next one is due]
+let log = store.get("sql-sheet-log", {});             // day → [question numbers worked on]
+let goal = Math.min(10, Math.max(1, +store.get("sql-sheet-goal", 3) || 3));
+const save = () => { store.set(SKEY, [...solved]); store.set("sql-sheet-synced", [...synced]); store.set("sql-sheet-rev", rev); store.set("sql-sheet-log", log); };
+const worked = (n, day = today()) => { const a = log[day] || (log[day] = []); if (!a.includes(n)) a.push(n); };
+const isDue = n => { const r = rev[n]; return !!r && r[0] < GAPS.length && r[1] <= today() && solved.has(n); };
+
+// one entry per unique problem, and every pattern it sits under
+const BY_NUM = new Map(), BY_SLUG = new Map(), WHERE = new Map();
+QUESTIONS.forEach(g => g[3].forEach(q => { const [n, title, d, prem] = q;
+  if (!BY_NUM.has(n)) { BY_NUM.set(n, { n, title, d, prem, q }); if (n > 0) BY_SLUG.set(slug(title), n); WHERE.set(n, []); }
+  WHERE.get(n).push(g); }));
+const ALL = [...BY_NUM.values()];
+
+// ---------- links ----------
+const label = n => n < 0 ? "Q" + -n : "#" + n;
+const hrefOf = (n, title) => n < 0 ? `${REPO}/blob/main/QUESTIONS.md#${TASK_AT[-n][0]}` : `https://leetcode.com/problems/${slug(title)}/`;
+const answerLink = n => n < 0 ? `<a class="lk" href="${REPO}/blob/main/ANSWERS.md#${TASK_AT[-n][1]}" target="_blank" rel="noopener" aria-label="Answer to Q${-n}">Answer ↗</a>` : "";
+const links = g => `<span class="lks"><a class="lk" href="${SITE.guide}#${g[1]}" target="_blank" rel="noopener">Revise theory ↗</a></span>`;
+$("#k-guide").href = SITE.guide; $("#k-dsa").href = SITE.dsa;
+
+// ---------- build ----------
+function tick(n, on, at) {
+  if (on) { solved.add(n); worked(n); rev[n] = [0, addDays(today(), GAPS[0])];
+    if (at) burst(at); if ((log[today()] || []).length === goal) burst($("#today"), 40); }
+  else { solved.delete(n); synced.delete(n); delete rev[n];
+    const t = today(); if (log[t]) { log[t] = log[t].filter(x => x !== n); if (!log[t].length) delete log[t]; } }
+  save(); refresh();
+}
+function makeRow(q, hay) {
+  const [n, title, df, prem, note] = q;
+  const r = el("div", "row"); r.dataset.n = n; r.dataset.d = df; r.dataset.t = hay; if (prem) r.dataset.prem = 1;
+  const box = el("input"); box.type = "checkbox"; box.setAttribute("aria-label", "Solved: " + title);
+  box.onchange = () => tick(n, box.checked, box);
+  const a = el("a", "", esc(title)); a.dataset.t = title; a.href = hrefOf(n, title); a.target = "_blank"; a.rel = "noopener";
+  const st = el("button", "star", "★"); st.title = "Mark to revisit"; st.setAttribute("aria-label", "Revisit: " + title);
+  st.onclick = () => { starred.has(n) ? starred.delete(n) : starred.add(n); store.set("sql-sheet-star", [...starred]); refresh(); };
+  r.append(box, el("span", "num", label(n)), a);
+  if (n < 0) r.insertAdjacentHTML("beforeend", answerLink(n));
+  if (prem) r.append(el("span", "tag", "Premium"));
+  const lc = el("span", "tag lc", "LC"); lc.title = "Ticked by LeetCode sync";
+  r.append(lc, el("span", "tag due", "Due"), el("span", "d " + df, DIFF[df]), st);
+  if (note) r.title = note;
+  return r;
+}
+const list = $("#list"), SECS = [];
+QUESTIONS.forEach(g => { let s = SECS.find(x => x.ds === g[0]); if (!s) SECS.push(s = { ds: g[0], groups: [] }); s.groups.push(g); });
+SECS.forEach((s, i) => {
+  const d = el("details", "sec"); d.style.setProperty("--h", (212 + i * 47) % 360); d.open = i === 0;
+  d.append(el("summary", "", `<span class="no">${String(i + 1).padStart(2, "0")}</span><h2>${esc(s.ds)}</h2><span class="prog"><i></i><b></b></span>`));
+  s.groups.forEach(g => {
+    d.append(el("div", "pat", `${esc(g[2])}${links(g)}<span class="n"></span>`));
+    g[3].forEach(q => d.append(makeRow(q, `${q[0] < 0 ? "q" + -q[0] : q[0]} ${q[1]} ${g[2]} ${g[0]}`.toLowerCase())));
+  });
+  list.append(d);
+});
+
+// ---------- state → screen ----------
+const F = { d: "", s: "", p: "", k: "" };
+let guessing = false;
+const fromOK = n => !F.k || (F.k === "db") === (n < 0);
+const statusOK = n => !F.s || (F.s === "done" ? solved.has(n) : F.s === "todo" ? !solved.has(n) : F.s === "due" ? isDue(n) : starred.has(n));
+function paint(c) {
+  const n = +c.dataset.n, on = solved.has(n);
+  c.classList.toggle("solved", on); c.classList.toggle("starred", starred.has(n)); c.classList.toggle("synced", on && synced.has(n)); c.classList.toggle("due", isDue(n));
+  c.querySelector("input").checked = on; return on;
+}
+function refresh() {
+  const term = $("#q").value.trim().toLowerCase(), filtering = !!(term || F.d || F.s || F.p || F.k);
+  let shown = 0;
+  $$("#list .sec").forEach(sec => {
+    let secShown = 0, pat = null, patShown = 0, patGot = 0, patAll = 0, got = 0, all = 0;
+    const close = () => { if (!pat) return; pat.hidden = !patShown; pat.querySelector(".n").textContent = `${patGot}/${patAll}`; pat.classList.toggle("full", patGot === patAll); };
+    [...sec.children].forEach(c => {
+      if (c.classList.contains("pat")) { close(); pat = c; patShown = patGot = patAll = 0; return; }
+      if (!c.classList.contains("row")) return;
+      const n = +c.dataset.n, on = paint(c);
+      const ok = (!term || c.dataset.t.includes(term)) && (!F.d || c.dataset.d === F.d) && (!F.p || !c.dataset.prem) && fromOK(n) && statusOK(n);
+      c.hidden = !ok; if (ok) { patShown++; secShown++; }
+      patAll++; all++; if (on) { patGot++; got++; }
+      const a = c.querySelector("a[data-t]"), t = a.dataset.t, i = term ? t.toLowerCase().indexOf(term) : -1;
+      a.innerHTML = i < 0 ? esc(t) : esc(t.slice(0, i)) + "<mark>" + esc(t.slice(i, i + term.length)) + "</mark>" + esc(t.slice(i + term.length));
+    });
+    close();
+    sec.hidden = !secShown; shown += secShown;
+    sec.querySelector(".prog b").textContent = `${got}/${all}`; sec.querySelector(".prog i").style.setProperty("--w", got / all * 100 + "%");
+    sec.classList.toggle("full", got === all);
+    if (filtering && secShown) sec.open = true;
+  });
+  $("#empty").hidden = !!shown;
+  $$("#g-list .row").forEach(paint);
+  const done = ALL.filter(x => solved.has(x.n)).length, pct = Math.round(done / ALL.length * 100);
+  $("#ring").style.setProperty("--p", done / ALL.length * 100); $("#pct").textContent = pct + "%"; $("#tot").textContent = `${done}/${ALL.length}`;
+  for (const k of "EMH") { const pool = ALL.filter(x => x.d === k), g = pool.filter(x => solved.has(x.n)).length, e = $("#l-" + k);
+    e.querySelector("b").textContent = `${g}/${pool.length}`; e.querySelector("i").style.setProperty("--w", g / pool.length * 100 + "%"); }
+  const last = store.get("sql-sheet-last", null), user = store.get("dsa-sheet-user", "");
+  $("#last").textContent = last ? `Last synced ${new Date(last.at).toLocaleDateString(undefined, { day: "numeric", month: "short" })}` : "Not synced yet";
+  const short = user.length > 16 ? user.slice(0, 15) + "…" : user;
+  $("#sync").textContent = user ? `⟳ Sync ${short}` : "⟳ Sync with LeetCode"; $("#sync-top").textContent = user ? `⟳ Sync ${short}` : "⟳ Sync LeetCode";
+  $("#sync").title = $("#sync-top").title = user ? `Fetch ${user}’s latest solved problems from LeetCode` : "";
+  $("#remembered").hidden = !user;
+  renderActivity(); renderDue();
+}
+function burst(at, n = 12) {
+  if (calm) return; const r = at.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+  for (let i = 0; i < n; i++) {
+    const b = el("i", "bit"); b.style.cssText = `left:${x}px;top:${y}px;background:hsl(${Math.random() * 360} 80% 58%)`; document.body.append(b);
+    const a = Math.random() * Math.PI * 2, d = 40 + Math.random() * 100;
+    b.animate([{ transform: "translate(0,0)", opacity: 1 }, { transform: `translate(${Math.cos(a) * d}px, ${Math.sin(a) * d + 50}px) rotate(${Math.random() * 540}deg)`, opacity: 0 }],
+              { duration: 650 + Math.random() * 450, easing: "cubic-bezier(.2,.8,.3,1)" }).onfinish = () => b.remove();
+  }
+}
+let toastT;
+function toast(html, bad) { const t = $("#toast"); t.innerHTML = html; t.className = "toast" + (bad ? " bad" : ""); t.hidden = false;
+  clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 8000); }
+
+// ---------- daily goal, streak, heatmap ----------
+for (let i = 1; i <= 10; i++) $("#goal").append(new Option(`${i} a day`, i));
+$("#goal").value = goal;
+$("#goal").onchange = e => { goal = +e.target.value; store.set("sql-sheet-goal", goal); refresh(); };
+function streaks() {
+  const days = Object.keys(log).filter(k => log[k].length).sort(); let best = 0, run = 0, prev = null;
+  for (const k of days) { run = prev && addDays(prev, 1) === k ? run + 1 : 1; best = Math.max(best, run); prev = k; }
+  let cur = 0, k = today(); if (!(log[k] || []).length) k = addDays(k, -1);      // today still counts until it ends
+  while ((log[k] || []).length) { cur++; k = addDays(k, -1); }
+  return [cur, best, days.length];
+}
+function renderActivity() {
+  const t = today(), c = (log[t] || []).length, [cur, best, days] = streaks();
+  $("#td-n").textContent = `${c}/${goal}${c >= goal ? " ✓" : ""}`; $("#td-bar").style.setProperty("--w", Math.min(100, c / goal * 100) + "%");
+  $("#st-cur").textContent = cur; $("#st-best").textContent = best; $("#st-days").textContent = days;
+  const end = asDate(t), d = asDate(t); d.setDate(d.getDate() - 52 * 7 - d.getDay());                  // the Sunday 52 weeks back
+  let cells = "", months = "";
+  for (let i = 0; d <= end; d.setDate(d.getDate() + 1), i++) {
+    const k = key(d), n = (log[k] || []).length, lv = !n ? 0 : n >= goal * 2 ? 4 : n >= goal ? 3 : n * 2 >= goal ? 2 : 1;
+    cells += `<i class="l${lv}${k === t ? " now" : ""}" title="${plural(n, "question")} · ${nice(k)}"></i>`;
+    if (d.getDay() === 0 && d.getDate() <= 7 && i / 7 < 51) months += `<span style="grid-column:${i / 7 + 1} / span 3">${d.toLocaleDateString(undefined, { month: "short" })}</span>`;
+  }
+  $("#heat").innerHTML = cells; $("#months").innerHTML = months;
+  const w = $("#heat-wrap"); w.scrollLeft = w.scrollWidth;
+}
+
+// ---------- spaced revision ----------
+let dueAll = false;
+function review(n, knew, at) {
+  const s = knew ? rev[n][0] + 1 : 0;
+  rev[n] = s >= GAPS.length ? [s, ""] : [s, addDays(today(), GAPS[s])];
+  worked(n); if (knew) burst(at, 10); if ((log[today()] || []).length === goal) burst($("#today"), 40);
+  save(); refresh();
+}
+function renderDue() {
+  const mine = Object.keys(rev).map(Number).filter(n => BY_NUM.has(n) && solved.has(n));
+  const due = mine.filter(isDue).sort((a, b) => rev[a][1] < rev[b][1] ? -1 : 1), later = mine.filter(n => rev[n][0] < GAPS.length && !isDue(n));
+  const kept = mine.filter(n => rev[n][0] >= GAPS.length).length;
+  $("#due-n").textContent = due.length; $("#due-n").classList.toggle("hot", !!due.length);
+  const next = later.map(n => rev[n][1]).sort()[0], parts = [];
+  if (due.length) parts.push("Solve each one again without looking at your old query, then say how it went.");
+  else if (later.length) parts.push(`Nothing due today. Next up: ${plural(later.filter(n => rev[n][1] === next).length, "question")} on ${nice(next)}.`);
+  else parts.push("Nothing scheduled yet. Tick a question and it comes back here after 3, 7 and 21 days, so you solve it again before you forget it.");
+  if (due.length && later.length) parts.push(`${later.length} more scheduled for later.`);
+  if (kept) parts.push(`${plural(kept, "question")} passed all three reviews.`);
+  $("#due-note").textContent = parts.join(" ");
+  const box = $("#due-list"); box.innerHTML = "";
+  due.slice(0, dueAll ? due.length : 5).forEach(n => {
+    const q = BY_NUM.get(n), r = el("div", "row");
+    r.innerHTML = `<span class="num">${label(n)}</span><a href="${hrefOf(n, q.title)}" target="_blank" rel="noopener">${esc(q.title)}</a>` + answerLink(n) +
+      `<span class="tag">Review ${rev[n][0] + 1} of ${GAPS.length}</span><span class="d ${q.d}">${DIFF[q.d]}</span>`;
+    const yes = el("button", "btn sm good", "Solved it again"), no = el("button", "btn sm", "Forgot");
+    yes.title = rev[n][0] + 1 < GAPS.length ? `Comes back in ${GAPS[rev[n][0] + 1]} days` : "Last review, it will not come back";
+    no.title = `Starts over, comes back in ${GAPS[0]} days`;
+    yes.onclick = () => review(n, true, yes); no.onclick = () => review(n, false, no);
+    r.append(yes, no); box.append(r);
+  });
+  const more = $("#due-more"); more.hidden = due.length <= 5; more.textContent = dueAll ? "Show fewer" : `Show all ${due.length}`;
+}
+$("#due-more").onclick = () => { dueAll = !dueAll; renderDue(); };
+
+// ---------- guess the pattern ----------
+let tally = [0, 0];
+function deal() {
+  const term = $("#q").value.trim().toLowerCase();
+  const pool = ALL.filter(x => (!F.d || x.d === F.d) && (!F.p || !x.prem) && fromOK(x.n) && statusOK(x.n) && (!term || `${label(x.n)} ${x.title}`.toLowerCase().includes(term)));
+  const hand = shuffle(pool).slice(0, 20), box = $("#g-list"); box.innerHTML = ""; tally = [0, 0]; score();
+  $("#g-note").textContent = pool.length ? `${hand.length} random question${hand.length === 1 ? "" : "s"} out of the ${pool.length} that match your filters. Name the pattern in your head, then reveal it.`
+    : "Nothing matches those filters. Clear the search or pick “All”.";
+  hand.forEach(x => {
+    const r = makeRow(x.q, ""), rv = el("button", "btn sm", "Reveal pattern");
+    rv.onclick = () => {
+      const out = el("div", "reveal", WHERE.get(x.n).map(g => `<span class="way">${esc(g[0])} · <b>${esc(g[2])}</b> ${links(g)}</span>`).join(""));
+      const yes = el("button", "btn sm good", "I guessed it"), no = el("button", "btn sm", "I missed it");
+      const mark = i => { tally[i]++; yes.remove(); no.remove(); score(); };
+      yes.onclick = () => mark(0); no.onclick = () => mark(1);
+      out.append(yes, no); rv.remove(); r.append(out);
+    };
+    r.querySelector(".star").before(rv); box.append(r);
+  });
+  $$("#g-list .row").forEach(paint);
+}
+function score() { const n = tally[0] + tally[1], s = $("#g-score"); s.hidden = !n; s.textContent = `Guessed ${tally[0]} of ${n}`; }
+function setGuess(on) {
+  guessing = on; document.body.classList.toggle("guess", on); $("#guess").hidden = !on;
+  const c = $(".chip[data-f=g]"); c.classList.toggle("on", on); c.setAttribute("aria-pressed", on); c.textContent = on ? "Show patterns" : "Hide patterns";
+  if (on) deal();
+}
+$("#g-new").onclick = deal;
+
+// ---------- filters, search, theme, random pick ----------
+$("#filters").onclick = e => { const c = e.target.closest(".chip"); if (!c) return; const f = c.dataset.f;
+  if (f === "g") return setGuess(!guessing);
+  if (f === "p") { F.p = F.p ? "" : "free"; c.classList.toggle("on", !!F.p); c.setAttribute("aria-pressed", !!F.p); }
+  else { F[f] = c.dataset.v; $$(`.chip[data-f=${f}]`).forEach(x => x.classList.toggle("on", x === c)); }
+  if (guessing) deal(); refresh(); };
+$("#q").addEventListener("input", () => { if (guessing) deal(); refresh(); });
+addEventListener("keydown", e => { const typing = /INPUT|TEXTAREA|SELECT/.test(e.target.tagName);
+  if (e.key === "/" && !typing) { e.preventDefault(); $("#q").focus(); }
+  else if (e.key === "Escape" && e.target === $("#q")) { $("#q").value = ""; if (guessing) deal(); refresh(); } });
+const root = document.documentElement;
+root.dataset.theme = store.get("sql-sheet-theme", null) || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+$("#theme").onclick = () => { root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark"; store.set("sql-sheet-theme", root.dataset.theme); };
+$("#pick").onclick = () => {
+  const pool = $$("#list .row").filter(r => !r.hidden && !r.closest(".sec").hidden && !solved.has(+r.dataset.n));
+  if (!pool.length) { $("#pick").textContent = "Nothing left to pick"; setTimeout(() => $("#pick").textContent = "🎲 Pick one for me", 1500); return; }
+  const r = pool[Math.random() * pool.length | 0]; r.closest(".sec").open = true;
+  r.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "center" }); r.classList.add("flash"); setTimeout(() => r.classList.remove("flash"), 1800);
+};
+
+// ---------- LeetCode sync ----------
+const dlg = $("#dlg");
+const openSync = () => { $("#user").value = store.get("dsa-sheet-user", ""); dlg.showModal(); };
+$("#sync-opt").onclick = openSync; $("#dlg-x").onclick = () => dlg.close();
+const say = (id, cls, html) => { const m = $(id); m.hidden = false; m.className = "msg " + cls; m.innerHTML = html; };
+// tick everything in nums that is on this sheet; `when` (LC number → day solved) also schedules revision. Returns [on sheet, newly ticked]
+function apply(nums, user, when) {
+  const here = [...new Set(nums)].filter(n => BY_NUM.has(n)), fresh = here.filter(n => !solved.has(n));
+  fresh.forEach(n => { solved.add(n); synced.add(n);
+    if (when) { const day = when.get(n) || today(); worked(n, day); rev[n] = [0, addDays(day, GAPS[0])]; } });
+  save(); store.set("sql-sheet-last", { at: Date.now(), user });
+  refresh(); if (fresh.length) burst($("#ring"), 40);
+  return [here.length, fresh.length];
+}
+// LeetCode sends no CORS headers, so a page cannot ask it directly. Each source returns { total, recent: [{ slug, at }] } for a username.
+const SOURCES = [
+  u => fetch(`https://leetcode-api-faisalshohag.vercel.app/${encodeURIComponent(u)}`).then(r => r.json()).then(j => {
+    if (j.errors || !Array.isArray(j.recentSubmissions)) throw new Error(j.errors ? "nouser" : "bad");
+    return { total: j.totalSolved, recent: j.recentSubmissions.filter(s => s.statusDisplay === "Accepted").map(s => ({ slug: s.titleSlug, at: +s.timestamp * 1000 })) }; }),
+  u => fetch(`https://alfa-leetcode-api.onrender.com/${encodeURIComponent(u)}/acSubmission?limit=20`).then(r => { if (!r.ok) throw new Error("bad"); return r.json(); }).then(j => {
+    if (j.errors) throw new Error("nouser"); if (!Array.isArray(j.submission)) throw new Error("bad");
+    return { total: null, recent: j.submission.map(s => ({ slug: s.titleSlug, at: +s.timestamp * 1000 })) }; }),
+];
+if (RELAY) SOURCES.unshift(u => fetch(`${RELAY.replace(/\/+$/, "")}/${encodeURIComponent(u)}`).then(async r => {
+  const j = await r.json().catch(() => ({}));
+  if (j.error === "nouser") throw new Error("nouser"); if (!r.ok || !Array.isArray(j.recent)) throw new Error("bad");
+  return j; }));
+const cleanUser = v => v.trim().replace(/^@|^https?:\/\/leetcode\.com\/(u\/)?|\/$/g, "");
+async function quickSync(u) {
+  let res = null, why = "";
+  for (const src of SOURCES) { try { res = await src(u); break; } catch (err) { why = err.message; if (why === "nouser") break; } }
+  if (!res) return { bad: true, html: why === "nouser" ? `LeetCode has no user called <b>${esc(u)}</b>. Check the spelling.`
+    : "Could not reach LeetCode’s public data right now. Check your connection and try again, or use the full import in Sync options." };
+  store.set("dsa-sheet-user", u);
+  const when = new Map(), nums = [];
+  res.recent.forEach(s => { const n = BY_SLUG.get(s.slug); if (!n) return; nums.push(n); if (!when.has(n)) when.set(n, key(s.at > 0 ? s.at : Date.now())); });
+  const [here, fresh] = apply(nums, u, when), n = new Set(res.recent.map(s => s.slug)).size;
+  return { html: `Checked <b>${esc(u)}</b>’s ${n} most recent accepted problem${n === 1 ? "" : "s"}: <b>${here}</b> ${here === 1 ? "is" : "are"} on this sheet, <b>${fresh}</b> newly ticked.` +
+    (res.total > n && !store.get("sql-sheet-full", false) ? ` Your profile shows ${res.total} solved in total, so run the full import once (Sync options) to bring in the rest.` : "") };
+}
+// one tap: with a remembered username the Sync buttons fetch straight away
+async function tapSync(e) {
+  const u = store.get("dsa-sheet-user", ""); if (!u) return openSync();
+  const b = e.currentTarget, was = b.textContent; b.disabled = true; b.textContent = "Syncing…";
+  const r = await quickSync(u); b.disabled = false; b.textContent = was; refresh(); toast(r.html, r.bad);
+}
+$("#sync").onclick = $("#sync-top").onclick = tapSync;
+$("#u-form").onsubmit = async e => {
+  e.preventDefault();
+  const u = cleanUser($("#user").value);
+  if (!/^[\w.\-]{1,40}$/.test(u)) return say("#u-msg", "bad", "That does not look like a LeetCode username. Use the name from your profile link, e.g. leetcode.com/u/<b>your-name</b>.");
+  const go = $("#u-go"); go.disabled = true; go.textContent = "Syncing…"; say("#u-msg", "", "Asking LeetCode…");
+  const r = await quickSync(u); go.disabled = false; go.textContent = "Sync"; refresh();
+  say("#u-msg", r.bad ? "bad" : "ok", r.html);
+};
+$("#forget").onclick = () => { localStorage.removeItem("dsa-sheet-user"); $("#user").value = ""; $("#u-msg").hidden = true; refresh(); };
+function importText(text) {
+  let j; try { j = JSON.parse(text); } catch { return say("#f-msg", "bad", "That is not the LeetCode list. Make sure you copied the whole page, from the first <b>{</b> to the last <b>}</b>."); }
+  if (!j || !Array.isArray(j.stat_status_pairs)) return say("#f-msg", "bad", "That is JSON, but not the page from step 1.");
+  if (!j.user_name) return say("#f-msg", "bad", "You were not logged in when you opened that page, so it has no solved list. Log in to LeetCode, reload the link, and copy again.");
+  const nums = j.stat_status_pairs.filter(p => p.status === "ac").map(p => p.stat.frontend_question_id);
+  store.set("dsa-sheet-user", j.user_name); store.set("sql-sheet-full", true); $("#user").value = j.user_name;
+  const [here, fresh] = apply(nums, j.user_name);
+  say("#f-msg", "ok", `Imported <b>${esc(j.user_name)}</b>: ${nums.length} solved on LeetCode, <b>${here}</b> of them on this sheet, <b>${fresh}</b> newly ticked.`);
+}
+const drop = $("#drop");
+const readFile = f => f && f.text().then(importText);
+drop.addEventListener("paste", e => { e.preventDefault(); importText((e.clipboardData || window.clipboardData).getData("text")); });
+drop.addEventListener("input", () => { const v = drop.value; drop.value = ""; if (v.trim()) importText(v); });
+drop.addEventListener("dragover", e => { e.preventDefault(); drop.classList.add("over"); });
+drop.addEventListener("dragleave", () => drop.classList.remove("over"));
+drop.addEventListener("drop", e => { e.preventDefault(); drop.classList.remove("over");
+  const f = e.dataTransfer.files[0]; f ? readFile(f) : importText(e.dataTransfer.getData("text")); });
+$("#file").onchange = e => { readFile(e.target.files[0]); e.target.value = ""; };
+
+refresh();
+</script>
+</body>
+</html>

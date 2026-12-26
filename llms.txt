@@ -1,0 +1,25 @@
+# SQL Practice Sheet
+
+> Free SQL practice sheet: 250 questions under 53 patterns, 150 from LeetCode and 100 on a MySQL practice database, with LeetCode sync and spaced revision.
+
+- URL: https://priynshuchouhn.github.io/sql-sheet/
+- Author: Priyanshu Chouhan
+- Free to use, no sign-up. Progress is saved in the visitor's browser.
+
+## Sections and their patterns
+
+- [Select, Filter & Sort](https://priynshuchouhn.github.io/sql-sheet/): SELECT and WHERE, Lists and ranges: IN, BETWEEN, AND, OR and brackets, NULL checks, DISTINCT, ORDER BY, LIMIT and pages
+- [Expressions, Text & Dates](https://priynshuchouhn.github.io/sql-sheet/): Arithmetic and CASE, LIKE and wildcards, Regular expressions, String functions, Date functions and ranges
+- [Aggregation & Grouping](https://priynshuchouhn.github.io/sql-sheet/): Totals for a whole table, GROUP BY, HAVING, Find duplicates, Conditional aggregation, Rates and percentages, Pivot rows into columns, Totals from line items
+- [Joins](https://priynshuchouhn.github.io/sql-sheet/): INNER JOIN, LEFT JOIN: keep the unmatched, Anti-join: rows with no match, Self join, Conditions in ON, not WHERE, CROSS JOIN for a full grid, Aggregate before joining
+- [Subqueries & Set Operations](https://priynshuchouhn.github.io/sql-sheet/): Compare with an average, Second or Nth highest, Best row per group, EXISTS and NOT EXISTS, ANY and ALL, Matched several, or all, UNION: stack two results
+- [CTEs & Recursion](https://priynshuchouhn.github.io/sql-sheet/): Break it into steps with WITH, Recursive CTE
+- [Window Functions](https://priynshuchouhn.github.io/sql-sheet/): Rank rows, Top N per group, Latest or first row per group, Group value beside each row, Running totals and moving averages, Previous and next row: LAG, LEAD, Gaps and islands: streaks, Median
+- [Business Problems](https://priynshuchouhn.github.io/sql-sheet/): Payments that do not add up, Sold and returned, Retention and churn, User behaviour
+- [Change Data & Design Tables](https://priynshuchouhn.github.io/sql-sheet/): INSERT and upsert, UPDATE, DELETE, Transactions and rollback, Keys and constraints, Views
+
+## Related pages
+
+- [SQL Quick Revision](https://priynshuchouhn.github.io/sql-quick-revision/): Interactive SQL quick revision guide: 22 topics from SELECT and joins to window functions, with MySQL syntax, flashcards, quizzes and practice questions.
+- [DSA Pattern Sheet](https://priynshuchouhn.github.io/dsa-sheet/): LeetCode questions grouped by data structure and pattern, with LeetCode sync.
+- [DSA Quick Revision](https://priynshuchouhn.github.io/dsa-quick-revision/): Data structures and algorithms revision with Java code, Big-O tables and a quiz.
