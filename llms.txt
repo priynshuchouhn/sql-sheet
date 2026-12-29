@@ -20,6 +20,7 @@
 
 ## Related pages
 
-- [SQL Quick Revision](https://priynshuchouhn.github.io/sql-quick-revision/): Interactive SQL quick revision guide: 22 topics from SELECT and joins to window functions, with MySQL syntax, flashcards, quizzes and practice questions.
+- [SQL Quick Revision](https://priynshuchouhn.github.io/sql-quick-revision/): Interactive SQL quick revision guide: 26 topics from SELECT and joins to window functions, with MySQL syntax, flashcards, quizzes and practice questions.
+- [Java Quick Revision](https://priynshuchouhn.github.io/java-quick-revision/): Java interview revision guide with collections, streams, multithreading, JVM, flashcards and a quiz.
 - [DSA Pattern Sheet](https://priynshuchouhn.github.io/dsa-sheet/): LeetCode questions grouped by data structure and pattern, with LeetCode sync.
 - [DSA Quick Revision](https://priynshuchouhn.github.io/dsa-quick-revision/): Data structures and algorithms revision with Java code, Big-O tables and a quiz.
